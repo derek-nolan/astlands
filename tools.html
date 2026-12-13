@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools · The Astlands</title>
 <link rel="stylesheet" href="style.css?v=8">
+<style>
+  .dice-custom #dice-reset { margin-left: 0; background: transparent; color: var(--bone-dim); border: 1px solid rgba(207,154,76,0.35); }
+  .dice-custom #dice-reset:hover { background: var(--char-2); color: var(--bone); border-color: var(--brass); }
+</style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -111,6 +115,7 @@
         <span class="dice-x">+</span>
         <input type="number" id="dice-mod" value="0" aria-label="Modifier">
         <button id="dice-roll-custom" type="button">Roll</button>
+        <button id="dice-reset" type="button" title="Clear the result, history and custom roll">Reset</button>
       </div>
 
       <div class="dice-result" id="dice-result">
@@ -181,6 +186,16 @@
     var rolls = [];
     for (var i = 0; i < count; i++) rolls.push(roll(sides));
     showResult(count, sides, mod, rolls);
+  });
+  document.getElementById('dice-reset').addEventListener('click', function () {
+    history = [];
+    renderHistory();
+    valueEl.textContent = '\u2014';
+    valueEl.classList.remove('crit-hit', 'crit-fail');
+    detailEl.textContent = 'Roll something.';
+    document.getElementById('dice-count').value = 1;
+    document.getElementById('dice-sides').value = '20';
+    document.getElementById('dice-mod').value = 0;
   });
 })();
 </script>
