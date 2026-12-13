@@ -5,7 +5,8 @@ just HTML and CSS files that any browser can open directly.
 
 ## Files
 
-- `index.html` — Story So Far (homepage)
+- `index.html` — home page (banner, latest session, links to every section)
+- `story.html` — Story So Far
 - `sessions.html` — session-by-session log
 - `party.html` — player characters
 - `npcs.html` — NPCs
