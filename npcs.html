@@ -8,6 +8,52 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.wb { display: block; }
+.wb-on .wb { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 26px; align-items: start; width: min(1200px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+.wb-on .web-diagram { background: radial-gradient(ellipse at 50% 45%, rgba(207,154,76,.06), transparent 70%); border: 1px solid rgba(207,154,76,.15); }
+.web-edge { transition: opacity .3s, stroke .3s, stroke-width .3s; }
+.web-node { transition: opacity .3s; cursor: pointer; }
+.web-hit { fill: transparent; stroke: none; pointer-events: all; }
+.web-node.g-house circle { stroke: var(--rust); }
+.web-node.g-party circle { stroke: var(--magicite); }
+.web-node.g-faction circle { stroke: var(--bone-dim); stroke-dasharray: 3 2; }
+.web-diagram-svg.has-sel .web-edge { opacity: .1; }
+.web-diagram-svg.has-sel .web-edge.is-on { opacity: 1; stroke: var(--rust); stroke-width: 2.4; }
+.web-diagram-svg.has-sel .web-node { opacity: .28; }
+.web-diagram-svg.has-sel .web-node.is-near { opacity: 1; }
+.web-diagram-svg.has-sel .web-node.is-near text { fill: var(--bone); }
+.web-diagram-svg.has-sel .web-node.is-sel { opacity: 1; }
+.web-diagram-svg .web-node.is-sel circle { fill: var(--rust); stroke: var(--rust); r: 11; }
+.web-diagram-svg .web-node.is-sel text { fill: var(--bone); font-weight: 500; }
+.web-node:focus { outline: none; }
+.web-node:focus-visible circle { stroke: var(--magicite); stroke-width: 3; }
+.wb-panel { display: none; }
+.wb-on .wb-panel { display: block; position: sticky; top: 24px; background: var(--char-2); border: 1px solid rgba(207,154,76,.22); border-top: 3px solid var(--rust); padding: 20px 22px; line-height: 1.6; }
+.wb-k { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); margin: 0 0 6px; }
+.wb-name { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.15; color: var(--bone); margin: 0 0 10px; }
+.wb-blurb { color: var(--bone-dim); font-size: .98rem; margin: 0 0 14px; }
+.wb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.wb-chip { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; color: var(--bone); background: rgba(207,154,76,.07); border: 1px solid rgba(207,154,76,.28); padding: 5px 9px; cursor: pointer; }
+.wb-chip:hover { border-color: var(--brass); background: rgba(207,154,76,.16); }
+.wb-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid rgba(207,154,76,.15); padding-top: 12px; }
+.wb-open { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+.wb-clear { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); background: none; border: 0; padding: 0; cursor: pointer; }
+.wb-clear:hover { color: var(--brass); }
+.wb-legend { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.wb-legend li { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; color: var(--bone-dim); }
+.wb-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--brass); flex: none; }
+.wb-dot.g-house { border-color: var(--rust); } .wb-dot.g-party { border-color: var(--magicite); } .wb-dot.g-faction { border-color: var(--bone-dim); border-style: dashed; }
+.wb-hint { font-style: italic; color: var(--bone-dim); margin: 0; font-size: .95rem; }
+.wb-in { animation: wb-in .3s ease; }
+@keyframes wb-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .wb-on .wb { grid-template-columns: 1fr; width: auto; left: auto; transform: none; gap: 14px; }
+  .wb-on .wb-panel { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .web-edge, .web-node { transition: none; } .wb-in { animation: none; } }
+@media print { .wb-panel { display: none !important; } }
+</style>
 </head>
 <body id="page-top">
 
@@ -452,6 +498,69 @@
 
 <a href="#page-top" class="back-to-top" aria-label="Back to top">&#8593; TOP</a>
 
+<script>
+(function () {
+  var sec = document.getElementById('section-connections'); if (!sec) return;
+  var svg = sec.querySelector('.web-diagram-svg'), dia = sec.querySelector('.web-diagram'); if (!svg || !dia) return;
+  var nodes = [].slice.call(svg.querySelectorAll('.web-node')).map(function (a) {
+    var c = a.querySelector('circle'), href = a.getAttribute('href'), id = href.split('#')[1] || '', grp, label;
+    var card = href.indexOf('npcs.html#') === 0 ? document.getElementById(id) : null;
+    if (href.indexOf('party.html') === 0) { grp = 'party'; label = 'The Party'; }
+    else if (href.indexOf('#faction-') > -1) { grp = 'faction'; label = 'Faction'; }
+    else {
+      var s = card && card.closest('section'), h = s && s.querySelector('.section-title');
+      label = h ? h.textContent : 'NPC'; grp = /Baron/.test(label) ? 'house' : 'npc';
+    }
+    a.classList.add('g-' + grp);
+    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'), cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), tw = Math.max(44, a.querySelector('text').textContent.length * 8.5);
+    r.setAttribute('class', 'web-hit'); r.setAttribute('x', cx - tw / 2 - 6); r.setAttribute('y', cy - 32); r.setAttribute('width', tw + 12); r.setAttribute('height', 46); a.insertBefore(r, a.firstChild);
+    var blurb = '';
+    if (card) { var p = card.querySelector('.card-bio'); if (p) { var t = p.textContent.trim(); var m = t.match(/^.*?[.!?](\s|$)/); blurb = (m ? m[0] : t).trim(); } }
+    return { a: a, x: c.getAttribute('cx'), y: c.getAttribute('cy'), href: href, name: a.querySelector('text').textContent, full: card ? card.querySelector('h4').textContent : a.querySelector('text').textContent, grp: grp, label: label, blurb: blurb, near: [], edges: [] };
+  });
+  function at(x, y) { for (var i = 0; i < nodes.length; i++) if (nodes[i].x === x && nodes[i].y === y) return nodes[i]; return null; }
+  [].slice.call(svg.querySelectorAll('.web-edge')).forEach(function (e) {
+    var a = at(e.getAttribute('x1'), e.getAttribute('y1')), b = at(e.getAttribute('x2'), e.getAttribute('y2'));
+    if (!a || !b) return; a.near.push(b); b.near.push(a); a.edges.push(e); b.edges.push(e);
+  });
+  var wrap = document.createElement('div'); wrap.className = 'wb';
+  dia.parentNode.insertBefore(wrap, dia); wrap.appendChild(dia);
+  var panel = document.createElement('aside'); panel.className = 'wb-panel'; panel.setAttribute('aria-live', 'polite'); wrap.appendChild(panel);
+  document.body.classList.add('wb-on');
+  var intro = sec.querySelector('.prose'); if (intro) intro.innerHTML = intro.innerHTML.replace('Click any name to jump to their entry.', 'Click a name to see who they’re tied to.');
+  var sel = null;
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function light(n) {
+    svg.classList.toggle('has-sel', !!n);
+    nodes.forEach(function (x) { x.a.classList.toggle('is-sel', x === n); x.a.classList.toggle('is-near', !!n && n.near.indexOf(x) > -1); });
+    [].forEach.call(svg.querySelectorAll('.web-edge'), function (e) { e.classList.toggle('is-on', !!n && n.edges.indexOf(e) > -1); });
+  }
+  function idle() {
+    panel.innerHTML = '<div class="wb-in"><p class="wb-k">The knot</p><h3 class="wb-name">' + nodes.length + ' names</h3><ul class="wb-legend"><li><span class="wb-dot g-house"></span>The Baron’s House</li><li><span class="wb-dot g-party"></span>The Party</li><li><span class="wb-dot"></span>Everyone else</li><li><span class="wb-dot g-faction"></span>Factions</li></ul><p class="wb-hint">Click a name to see who they’re tied to.</p></div>';
+  }
+  function pick(n) {
+    sel = n; light(n);
+    if (n && dia.scrollWidth > dia.clientWidth + 4) { var vb = svg.viewBox.baseVal, k = svg.getBoundingClientRect().width / vb.width; dia.scrollTo({ left: Math.max(0, n.x * k - dia.clientWidth / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    if (!n) { idle(); return; }
+    var chips = n.near.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).map(function (m) { return '<button type="button" class="wb-chip" data-i="' + nodes.indexOf(m) + '">' + esc(m.name) + '</button>'; }).join('');
+    panel.innerHTML = '<div class="wb-in"><p class="wb-k">' + esc(n.label) + '</p><h3 class="wb-name">' + esc(n.full) + '</h3>' + (n.blurb ? '<p class="wb-blurb">' + esc(n.blurb) + '</p>' : '') +
+      '<p class="wb-k">Tied to ' + n.near.length + '</p><div class="wb-chips">' + chips + '</div>' +
+      '<div class="wb-foot"><a class="wb-open" href="' + n.href + '">Open their entry &rarr;</a><button type="button" class="wb-clear">Clear</button></div></div>';
+  }
+  nodes.forEach(function (n) {
+    n.a.addEventListener('click', function (e) { e.preventDefault(); pick(sel === n ? null : n); });
+    n.a.addEventListener('mouseenter', function () { if (!sel) light(n); });
+    n.a.addEventListener('mouseleave', function () { if (!sel) light(null); });
+  });
+  panel.addEventListener('click', function (e) {
+    var c = e.target.closest('.wb-chip'); if (c) { pick(nodes[+c.getAttribute('data-i')]); return; }
+    if (e.target.closest('.wb-clear')) pick(null);
+  });
+  svg.addEventListener('click', function (e) { if (!e.target.closest('.web-node')) pick(null); });
+  sec.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel) pick(null); });
+  idle();
+})();
+</script>
 <script src="search-data.js"></script>
 <script src="search.js"></script>
 
