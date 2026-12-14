@@ -8,6 +8,75 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.po { width: min(1200px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); margin: 0 0 30px; }
+.po-stage { position: relative; aspect-ratio: 16 / 9; max-height: 80vh; width: 100%; background: #000; overflow: hidden; border: 1px solid rgba(207,154,76,0.25); box-shadow: 0 18px 50px rgba(0,0,0,.55); outline: none; user-select: none; -webkit-user-select: none; }
+.po-stage:focus-visible { outline: 2px solid var(--magicite); outline-offset: 3px; }
+.po-stage:fullscreen { aspect-ratio: auto; max-height: none; width: 100vw; height: 100vh; border: 0; }
+.po-img { position: absolute; inset: 0; overflow: hidden; }
+.po-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s ease; }
+.po-img img.on { opacity: 1; animation: po-drift 16s ease-out forwards; }
+@keyframes po-drift { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+.po-shade { position: absolute; inset: 0; pointer-events: none; transition: background .8s ease;
+  background: linear-gradient(0deg, rgba(10,8,6,.92) 0%, rgba(10,8,6,.55) 38%, rgba(10,8,6,0) 70%); }
+.po-stage.is-title .po-shade, .po-stage.is-end .po-shade { background: radial-gradient(ellipse at center, rgba(10,8,6,.35) 0%, rgba(10,8,6,.85) 75%); }
+.po-stage::before, .po-stage::after { content: ''; position: absolute; left: 0; right: 0; height: 6%; background: #000; z-index: 2; pointer-events: none; }
+.po-stage::before { top: 0; } .po-stage::after { bottom: 0; }
+.po-card { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; padding: 0 7% 11%; pointer-events: none; }
+.po-stage.is-title .po-card, .po-stage.is-end .po-card { top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6% 8%; }
+.po-in { animation: po-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes po-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.po-k { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .32em; text-transform: uppercase; color: var(--brass); margin: 0 0 14px; }
+.po-num { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--bone-dim); margin: 0 0 10px; }
+.po-title { font-family: var(--font-display); font-weight: 400; color: var(--bone); font-size: clamp(2.2rem, 5.6vw, 4.6rem); line-height: 1.02; margin: 0; text-shadow: 0 3px 24px rgba(0,0,0,.7); }
+.po-rule { width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent); margin: 22px auto 16px; }
+.po-act { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--magicite); }
+.po-line-k { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); margin: 0 0 10px; }
+.po-text { font-family: var(--font-body); color: var(--bone); margin: 0; max-width: 62ch; text-shadow: 0 2px 14px rgba(0,0,0,.85); font-size: clamp(1.05rem, 1.9vw, 1.7rem); line-height: 1.45; }
+.po-text.mid { font-size: clamp(1rem, 1.55vw, 1.4rem); }
+.po-text.long { font-size: clamp(.98rem, 1.3vw, 1.18rem); line-height: 1.55; max-width: 72ch; }
+.po-stage:fullscreen .po-text { font-size: 2.1rem; } .po-stage:fullscreen .po-text.mid { font-size: 1.75rem; } .po-stage:fullscreen .po-text.long { font-size: 1.45rem; }
+.po-end-go { pointer-events: auto; margin-top: 22px; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--bone); background: var(--rust); border: 0; padding: 12px 18px; cursor: pointer; }
+.po-end-go:hover { background: var(--brass); color: #1a140d; }
+.po-zone { position: absolute; top: 0; bottom: 0; z-index: 4; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.po-zone-prev { left: 0; width: 30%; cursor: w-resize; } .po-zone-next { right: 0; width: 70%; cursor: e-resize; }
+.po-foot { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; height: 6%; min-height: 34px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.po-pips { display: flex; gap: 6px; }
+.po-pips span { width: 18px; height: 3px; background: rgba(232,221,199,.25); transition: background .3s; }
+.po-pips span.on { background: var(--rust); } .po-pips span.done { background: rgba(207,154,76,.7); }
+.po-ctrl { display: flex; gap: 6px; }
+.po-ctrl button { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); background: rgba(0,0,0,.5); border: 1px solid rgba(207,154,76,.3); padding: 5px 9px; cursor: pointer; }
+.po-ctrl button:hover { color: var(--bone); border-color: var(--brass); }
+.po-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+.po-bar select { font-family: var(--font-body); font-size: 1rem; color: var(--bone); background: var(--leather); border: 1px solid rgba(207,154,76,.35); padding: 8px 10px; max-width: 100%; }
+.po-bar button { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); background: transparent; border: 1px solid rgba(207,154,76,.3); padding: 9px 12px; cursor: pointer; }
+.po-bar button:hover:not(:disabled) { color: var(--bone); border-color: var(--brass); }
+.po-bar button:disabled { opacity: .35; cursor: default; }
+.po-hint { margin-left: auto; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); }
+.po-on .recap-card { display: none; }
+@media (max-width: 700px) {
+  .po { width: auto; left: auto; transform: none; }
+  .po-stage { aspect-ratio: auto; max-height: none; display: flex; flex-direction: column; }
+  .po-img { position: relative; inset: auto; aspect-ratio: 16 / 10; flex: none; }
+  .po-stage::before, .po-stage::after { display: none; }
+  .po-shade { height: calc(100vw * 10 / 16); bottom: auto; background: linear-gradient(0deg, rgba(10,8,6,.6) 0%, rgba(10,8,6,0) 45%); }
+  .po-stage.is-title .po-shade, .po-stage.is-end .po-shade { background: rgba(10,8,6,.15); }
+  .po-card, .po-stage.is-title .po-card, .po-stage.is-end .po-card { position: relative; top: auto; inset: auto; padding: 20px 18px 54px; min-height: 260px; display: block; text-align: left; background: #120f0b; }
+  .po-stage.is-title .po-card, .po-stage.is-end .po-card { text-align: center; padding-top: 28px; }
+  .po-title { font-size: 2.3rem; }
+  .po-text, .po-text.mid, .po-text.long { font-size: 1.05rem; text-shadow: none; }
+  .po-foot { height: 44px; padding: 0 14px; }
+  .po-pips { gap: 4px; } .po-pips span { width: 10px; }
+  .po-ctrl [data-po="fs"] { display: none; }
+  .po-hint { display: none; }
+  .po-bar { flex-wrap: nowrap; gap: 8px; }
+  .po-bar select { flex: 1; min-width: 0; font-size: .95rem; }
+  .po-bar button { padding: 9px 11px; }
+  .po-bar button .po-w { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .po-img img { transition: none; } .po-img img.on { animation: none; } .po-in { animation: none; } }
+@media print { .po { display: none; } .po-on .recap-card { display: block; } }
+</style>
 </head>
 <body id="page-top">
 
@@ -43,15 +112,27 @@
   <section class="hero" style="padding-bottom:20px;">
     <div class="eyebrow">For the Table</div>
     <h1 style="font-size:clamp(2.2rem,6vw,3.2rem);">Previously On&hellip;</h1>
-    <p class="lede">A quick, read-aloud recap of any session — pick one below, or start with the last one to catch the table back up before you dive in.</p>
+    <p class="lede">A quick, read-aloud recap to catch the table back up. Step through it a card at a time, or press play and let it run.</p>
+  </section>
+
+  <section class="po print-hide" aria-label="Previously on">
+    <div class="po-stage" id="po-stage" tabindex="0">
+      <div class="po-img"><img alt=""><img alt=""></div>
+      <div class="po-shade"></div>
+      <div class="po-card" aria-live="polite"></div>
+      <button type="button" class="po-zone po-zone-prev" aria-label="Previous card"></button>
+      <button type="button" class="po-zone po-zone-next" aria-label="Next card"></button>
+      <div class="po-foot"><div class="po-pips" aria-hidden="true"></div><div class="po-ctrl"><button type="button" data-po="play">Play</button><button type="button" data-po="fs">Full screen</button></div></div>
+    </div>
+    <div class="po-bar">
+      <button type="button" id="po-prev-s" aria-label="Previous session">&larr;<span class="po-w"> Session</span></button>
+      <select id="recap-select" aria-label="Choose a session"></select>
+      <button type="button" id="po-next-s" aria-label="Next session"><span class="po-w">Session </span>&rarr;</button>
+      <span class="po-hint">Click or &larr; &rarr; to step &middot; Space to play</span>
+    </div>
   </section>
 
   <section class="block">
-    <div class="recap-controls print-hide">
-      <label for="recap-select">Session</label>
-      <select id="recap-select"></select>
-    </div>
-
     <div class="recap-card">
       <div class="recap-num" id="recap-num"></div>
       <h3 id="recap-title"></h3>
@@ -240,40 +321,92 @@ var RECAPS = [
   }
 ];
 
+var PO_META = {"1": {"imgs": [["session-01.jpg", "50% 45%"]], "act": "Act I · The Desert Rose"}, "2": {"imgs": [["session-02.jpg", "50% 45%"], ["session-02b.jpg", "50% 45%"]], "act": "Act I · The Desert Rose"}, "3": {"imgs": [["session-03.jpg", "50% 45%"]], "act": "Act I · The Desert Rose"}, "4": {"imgs": [["session-04.jpg", "50% 45%"]], "act": "Act I · The Desert Rose"}, "5": {"imgs": [["session-05.jpg", "50% 45%"], ["session-05b.jpg", "50% 45%"], ["session-05c.jpg", "50% 45%"]], "act": "Act II · Abrams Rest"}, "6": {"imgs": [["session-06.jpg", "50% 45%"]], "act": "Act II · Abrams Rest"}, "7": {"imgs": [["session-07.jpg", "50% 45%"]], "act": "Act II · Abrams Rest"}, "8": {"imgs": [["session-08.jpg", "50% 45%"]], "act": "Act II · Abrams Rest"}, "9": {"imgs": [["session-09a.jpg", "50% 45%"], ["session-09b.jpg", "50% 30%"], ["session-09c.jpg", "50% 45%"], ["session-09d.jpg", "50% 45%"]], "act": "Act II · Abrams Rest"}, "10": {"imgs": [["session-10.jpg", "50% 45%"]], "act": "Act III · The Library"}, "11": {"imgs": [["session-11a.jpg", "50% 30%"]], "act": "Act III · The Library"}, "12": {"imgs": [["session-12a.jpg", "50% 45%"], ["session-12b.jpg", "50% 45%"]], "act": "Act III · The Library"}, "13": {"imgs": [["session-13a.jpg", "50% 6%"]], "act": "Act III · The Library"}, "14": {"imgs": [["session-14a.jpg", "50% 22%"]], "act": "Act IV · The Knives Return"}, "15": {"imgs": [["session-15a.jpg", "50% 28%"]], "act": "Act IV · The Knives Return"}, "16": {"imgs": [["session-16a.jpg", "50% 45%"], ["session-16b.jpg", "50% 45%"], ["session-16c.jpg", "50% 45%"]], "act": "Act IV · The Knives Return"}};
 (function () {
-  var select = document.getElementById('recap-select');
-  var numEl = document.getElementById('recap-num');
-  var titleEl = document.getElementById('recap-title');
-  var bulletsEl = document.getElementById('recap-bullets');
-
-  RECAPS.forEach(function (r) {
-    var opt = document.createElement('option');
-    opt.value = r.num;
-    opt.textContent = 'Session ' + (r.num < 10 ? '0' + r.num : r.num) + ' — ' + r.title;
-    select.appendChild(opt);
-  });
-
-  function render(num) {
-    var r = RECAPS.find(function (x) { return x.num === num; });
-    if (!r) return;
-    numEl.textContent = 'Session ' + (r.num < 10 ? '0' + r.num : r.num);
-    titleEl.textContent = r.title;
-    bulletsEl.innerHTML = '';
-    r.bullets.forEach(function (b) {
-      var li = document.createElement('li');
-      li.textContent = b;
-      bulletsEl.appendChild(li);
-    });
+  var stage = document.getElementById('po-stage'); if (!stage || !window.RECAPS) return;
+  document.body.classList.add('po-on');
+  var imgs = stage.querySelectorAll('.po-img img'), card = stage.querySelector('.po-card'), pips = stage.querySelector('.po-pips');
+  var sel = document.getElementById('recap-select'), prevS = document.getElementById('po-prev-s'), nextS = document.getElementById('po-next-s');
+  var playBtn = stage.querySelector('[data-po="play"]'), fsBtn = stage.querySelector('[data-po="fs"]');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = null, step = 0, layer = 0, shownSrc = '', timer = null, playing = false;
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function meta(n) { return PO_META[n] || { imgs: [], act: '' }; }
+  function setImg(src, pos) {
+    if (src === shownSrc) return; shownSrc = src;
+    var next = imgs[1 - layer], old = imgs[layer];
+    next.style.objectPosition = pos || '50% 50%'; next.src = src;
+    next.classList.remove('on'); void next.offsetWidth; next.classList.add('on'); old.classList.remove('on'); layer = 1 - layer;
   }
-
-  var latest = RECAPS[RECAPS.length - 1].num;
-  select.value = latest;
-  render(latest);
-
-  select.addEventListener('change', function () {
-    render(parseInt(select.value, 10));
+  function steps() { return cur.bullets.length + 2; }
+  function render() {
+    var m = meta(cur.num), n = cur.bullets.length, total = steps();
+    var k = step === 0 ? 0 : step > n ? m.imgs.length - 1 : Math.floor((step - 1) * m.imgs.length / n);
+    var im = m.imgs[Math.max(0, k)] || ['', ''];
+    setImg('sessions/' + im[0], im[1]);
+    stage.classList.toggle('is-title', step === 0); stage.classList.toggle('is-end', step === total - 1);
+    var html;
+    if (step === 0) {
+      html = '<p class="po-k">Previously on The Astlands</p><p class="po-num">Session ' + pad(cur.num) + '</p><h3 class="po-title">' + esc(cur.title) + '</h3><div class="po-rule"></div><p class="po-act">' + esc(m.act) + '</p>';
+    } else if (step <= n) {
+      var t = cur.bullets[step - 1], w = t.split(/\s+/).length;
+      html = '<p class="po-line-k">Session ' + pad(cur.num) + ' &middot; ' + step + ' of ' + n + '</p><p class="po-text' + (w > 50 ? ' long' : w > 26 ? ' mid' : '') + '">' + esc(t) + '</p>';
+    } else {
+      var nx = RECAPS.filter(function (r) { return r.num === cur.num + 1; })[0];
+      html = nx ? '<p class="po-k">Next time</p><h3 class="po-title">' + esc(nx.title) + '</h3><button type="button" class="po-end-go" data-go="' + nx.num + '">Session ' + pad(nx.num) + ' &rarr;</button>'
+                : '<p class="po-k">And now</p><h3 class="po-title">Session ' + pad(cur.num + 1) + '</h3><div class="po-rule"></div><p class="po-act">Roll for initiative</p>';
+    }
+    card.innerHTML = '<div class="po-in">' + html + '</div>';
+    pips.innerHTML = ''; for (var i = 0; i < total; i++) { var s = document.createElement('span'); if (i < step) s.className = 'done'; if (i === step) s.className = 'on'; pips.appendChild(s); }
+    if (playing) schedule();
+  }
+  function go(d) {
+    var t = step + d;
+    if (t < 0) { var p = RECAPS.indexOf(cur); if (p > 0) { load(RECAPS[p - 1].num, 'end'); } return; }
+    if (t >= steps()) { stop(); return; }
+    step = t; render();
+  }
+  function load(num, at) {
+    var r = RECAPS.filter(function (x) { return x.num === num; })[0]; if (!r) return;
+    cur = r; step = at === 'end' ? steps() - 1 : 0; sel.value = num;
+    var i = RECAPS.indexOf(r); prevS.disabled = i === 0; nextS.disabled = i === RECAPS.length - 1;
+    history.replaceState(null, '', '#s' + num);
+    render(); fillList();
+  }
+  function fillList() {
+    var ul = document.getElementById('recap-bullets'), num = document.getElementById('recap-num'), ti = document.getElementById('recap-title');
+    if (num) num.textContent = 'Session ' + pad(cur.num); if (ti) ti.textContent = cur.title;
+    if (ul) { ul.innerHTML = ''; cur.bullets.forEach(function (b) { var li = document.createElement('li'); li.textContent = b; ul.appendChild(li); }); }
+  }
+  function dur() { if (step === 0) return 4500; if (step > cur.bullets.length) return 0; return 3500 + cur.bullets[step - 1].split(/\s+/).length * 380; }
+  function schedule() { clearTimeout(timer); var d = dur(); if (d) timer = setTimeout(function () { go(1); }, d); else stop(); }
+  function play() { playing = true; playBtn.textContent = 'Pause'; schedule(); }
+  function stop() { playing = false; clearTimeout(timer); playBtn.textContent = 'Play'; }
+  RECAPS.forEach(function (r) { var o = document.createElement('option'); o.value = r.num; o.textContent = 'Session ' + pad(r.num) + ' — ' + r.title; sel.appendChild(o); });
+  sel.addEventListener('change', function () { stop(); load(+sel.value); stage.focus({ preventScroll: true }); });
+  prevS.addEventListener('click', function () { stop(); load(cur.num - 1); });
+  nextS.addEventListener('click', function () { stop(); load(cur.num + 1); });
+  stage.querySelector('.po-zone-prev').addEventListener('click', function () { stop(); go(-1); });
+  stage.querySelector('.po-zone-next').addEventListener('click', function () { if (!playing) go(1); else stop(); });
+  card.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { stop(); load(+b.getAttribute('data-go')); } });
+  playBtn.addEventListener('click', function () { playing ? stop() : (step >= steps() - 1 && (step = 0, render()), play()); });
+  fsBtn.addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen(); });
+  document.addEventListener('fullscreenchange', function () { fsBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+  if (!stage.requestFullscreen) fsBtn.hidden = true;
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { stop(); go(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { stop(); go(-1); e.preventDefault(); }
+    else if (e.key === ' ') { playing ? stop() : play(); e.preventDefault(); }
+    else if (e.key === 'Home') { stop(); step = 0; render(); }
   });
+  var tx = null; stage.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) { stop(); go(dx < 0 ? 1 : -1); } });
+  addEventListener('hashchange', function () { var m = location.hash.match(/^#s(\d+)$/); if (m && (!cur || +m[1] !== cur.num)) { stop(); load(+m[1]); } });
+  var h = location.hash.match(/^#s(\d+)$/);
+  load(h ? +h[1] : RECAPS[RECAPS.length - 1].num);
 })();
+
 </script>
 
 <a href="#page-top" class="back-to-top" aria-label="Back to top">&#8593; TOP</a>
