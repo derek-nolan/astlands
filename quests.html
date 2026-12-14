@@ -8,6 +8,38 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.qf { margin: 0 0 34px; padding: 18px 20px 14px; background: var(--leather); border: 1px solid rgba(207,154,76,0.22); }
+.qf-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.qf-search { flex: 1 1 260px; }
+.qf-search input { width: 100%; font-family: var(--font-body); font-size: 1rem; color: var(--bone); background: rgba(0,0,0,0.28); border: 1px solid rgba(207,154,76,0.3); padding: 9px 12px; outline: none; }
+.qf-search input::placeholder { color: var(--bone-dim); opacity: .7; }
+.qf-search input:focus { border-color: var(--brass); }
+.qf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.qf-seg { display: flex; border: 1px solid rgba(207,154,76,0.3); }
+.qf-seg button { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); background: transparent; border: 0; border-left: 1px solid rgba(207,154,76,0.3); padding: 10px 12px; cursor: pointer; white-space: nowrap; }
+.qf-seg button:first-child { border-left: 0; }
+.qf-seg button:hover { color: var(--bone); }
+.qf-seg button[aria-pressed="true"] { color: var(--bone); background: rgba(193,85,42,0.28); }
+.qf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qf-chip { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; color: var(--brass); background: transparent; border: 1px solid rgba(207,154,76,0.35); padding: 7px 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.qf-chip:hover { border-color: var(--brass); color: var(--bone); }
+.qf-chip.is-on { background: var(--rust); border-color: var(--rust); color: var(--bone); }
+.qf-n { margin-left: 8px; opacity: .65; }
+.qf-chip.is-empty { opacity: .4; }
+.qf-status { display: flex; align-items: center; gap: 14px; margin-top: 12px; min-height: 18px; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); }
+.qf-clear { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--rust); background: none; border: 0; padding: 0; cursor: pointer; }
+.qf-clear:hover { color: var(--brass); }
+.qf-empty { font-style: italic; color: var(--bone-dim); margin: 0 0 18px; }
+.qf-last { display: block; color: var(--bone-dim); }
+[data-topics][hidden] { display: none !important; }
+@media (max-width: 620px) {
+  .qf { padding: 14px 14px 10px; }
+  .qf-seg { width: 100%; }
+  .qf-seg button { flex: 1; padding: 9px 6px; font-size: .6rem; letter-spacing: .06em; white-space: normal; }
+  .qf-chip { padding: 6px 10px; }
+}
+</style>
 </head>
 <body id="page-top">
 
@@ -65,200 +97,210 @@
     </div>
   </section>
 
+  <section class="qf" id="thread-filter" aria-label="Filter threads" hidden>
+    <div class="qf-top">
+      <label class="qf-search"><span class="qf-sr">Filter threads</span><input type="search" placeholder="Filter by name, place or word&hellip;" autocomplete="off"></label>
+      <div class="qf-seg" role="group" aria-label="Activity"><button type="button" data-when="all" aria-pressed="true">Any time</button><button type="button" data-when="recent" aria-pressed="false">Moved in Session <span class="qf-latest"></span></button><button type="button" data-when="quiet" aria-pressed="false">Gone quiet</button></div>
+    </div>
+    <div class="qf-chips"><button type="button" class="qf-chip is-on" data-topic="">All topics<span class="qf-n"></span></button><button type="button" class="qf-chip" data-topic="baron">Baron<span class="qf-n"></span></button><button type="button" class="qf-chip" data-topic="uprising">Uprising<span class="qf-n"></span></button><button type="button" class="qf-chip" data-topic="library">Library<span class="qf-n"></span></button><button type="button" class="qf-chip" data-topic="below">Darklands<span class="qf-n"></span></button><button type="button" class="qf-chip" data-topic="party">Party<span class="qf-n"></span></button></div>
+    <div class="qf-status" aria-live="polite"><span class="qf-count"></span><button type="button" class="qf-clear" hidden>Clear filters</button></div>
+  </section>
+
   <section class="block" id="section-open-threads">
     <h2 class="section-title">Open Threads</h2>
+    <p class="qf-empty" hidden>No open threads match.</p>
     <div class="card-grid">
 
-      <div class="card magic" id="thread-foxfire">
+      <div class="card magic" id="thread-foxfire" data-topics="party baron">
         <h4>Finding Foxfire</h4>
         <div class="meta">First raised: <a href="sessions.html#session-01">Session 1</a></div>
         <p class="card-bio">Last traced to the Cobbles slave auctions, bought by someone close to the Baron — short brown hair, brown eyes, always smoking. Hylanku hasn't stopped looking, and doesn't yet know if she's even still alive. The buyer was <a href="npcs.html#npc-logan">Logan</a>, the Baron's man, seen at Lorcend's side on the Baron's platform in <a href="sessions.html#session-16">Session 16</a>. Where he took her is still unknown.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-foxfire">Foxfire</a><a class="tag" href="party.html#pc-hylanku">Hylanku</a><a class="tag" href="npcs.html#npc-logan">Logan</a></div>
       </div>
 
-      <div class="card" id="thread-nathan-knowledge">
+      <div class="card" id="thread-nathan-knowledge" data-topics="baron below">
         <h4>What Did Nathan Know?</h4>
         <div class="meta">First raised: <a href="sessions.html#session-02">Session 2</a></div>
         <p class="card-bio">Nathan has hinted more than once that he knows things useful to the Baron, and separately that he knows something about the Professor "from before his time." Neither was ever explained. In <a href="sessions.html#session-16">Session 16</a> he was executed in front of the city, accused by the Baron of being lost in the Darklands, joining its people and guiding them to the surface. Quercucoonie's lightning killed him before Lorcend's sword could fall. His last words, spoken to the crowd with his eyes on Quercucoonie: "Let my life be a compass to aid you on the path I walked." He carried nothing but rags.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-nathan">Nathan Indiana Croft</a><a class="tag" href="world.html#loc-darklands">The Darklands</a></div>
       </div>
 
-      <div class="card" id="thread-watch">
+      <div class="card" id="thread-watch" data-topics="party">
         <h4>The Pocket Watch</h4>
         <div class="meta">First raised: <a href="sessions.html#session-05">Session 5</a></div>
         <p class="card-bio">Chango found an unmarked pocket watch engraved with the initials "T.R." aboard the Desert Rose. No one in the party has recognised them since.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="party.html#pc-chango">Chango</a></div>
       </div>
 
-      <div class="card" id="thread-phil">
+      <div class="card" id="thread-phil" data-topics="party">
         <h4>Who Paid Phil</h4>
         <div class="meta">First raised: <a href="sessions.html#session-05">Session 5</a></div>
         <p class="card-bio">Crosswind Phil admitted an unnamed benefactor paid him to watch the party, and separately that he wanted the Baron gone — but never who was behind either. He fled the Colosseum attack out the opposite gate and wasn't seen again until <a href="sessions.html#session-15">Session 15</a>, when he confirmed only that it hadn't been the Baron.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="party.html#pc-phil">Phil Philliamson</a></div>
       </div>
 
-      <div class="card" id="thread-rider">
+      <div class="card" id="thread-rider" data-topics="below">
         <h4>The Rider's Grudge</h4>
         <div class="meta">First raised: <a href="sessions.html#session-05">Session 5</a></div>
         <p class="card-bio">The horned rider called Abrams Rest's presence an invasion of a domain, then warned the city off Nar-Voth by name. Whether that's connected to the Baron's mining pushing ever deeper into the Darklands is still just the party's best guess — though in <a href="sessions.html#session-13">Session 13</a>, Hylanku asked the Professor outright whether clearing the vault might stir whatever lives further down toward Nar-Voth. The Professor brushed it off: the deep things, he said, answer to nothing so shallow as a vault. In <a href="sessions.html#session-15">Session 15</a>, Phil reported that the Baron has been sending teams into the Darklands, and that none have come back. In <a href="sessions.html#session-16">Session 16</a> the Baron publicly blamed the attack on Nathan Indiana Croft, claiming he had led the Darklands' people to the surface, and declared war on them.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-red-rider">Red Rider</a><a class="tag" href="world.html#loc-nar-voth">Nar-Voth</a></div>
       </div>
 
-      <div class="card magic" id="thread-doctor-freedom">
+      <div class="card magic" id="thread-doctor-freedom" data-topics="baron">
         <h4>How Is the Plague Doctor Free?</h4>
         <div class="meta">First raised: <a href="sessions.html#session-06">Session 6</a></div>
         <p class="card-bio">Hylanku asked him directly how he uses magic openly without a collar or an owner. He gave no real answer. In a city that enslaves every mage it finds, that alone makes him worth watching.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-plague-doctor">Plague Doctor</a></div>
       </div>
 
-      <div class="card" id="thread-selene">
+      <div class="card" id="thread-selene" data-topics="baron">
         <h4>Selene's Interest</h4>
         <div class="meta">First raised: <a href="sessions.html#session-07">Session 7</a></div>
         <p class="card-bio">The Baron's daughter made her interest in Hylanku and Quercucoonie clear at the Riad — half threat, half something else. Neither the threat nor the something else has come up again since.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-selene">Selene Von Basten</a></div>
       </div>
 
-      <div class="card" id="thread-luxem">
+      <div class="card" id="thread-luxem" data-topics="party">
         <h4>Why Luxem Died</h4>
         <div class="meta">First raised: <a href="sessions.html#session-09">Session 9</a></div>
         <p class="card-bio">The masked healer's best guess was a bleed within the brain — except ordinary magic should have caught and repaired something like that. No one has looked into it further. In <a href="sessions.html#session-14">Session 14</a> she was laid on a shelf at the Church of Abram. In <a href="sessions.html#session-16">Session 16</a> Lira and Hylanku laid her on the water at the city's funeral, and the current carried her over the falls into the Drop. Her funeral is done; why she died is still unanswered.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="party.html#pc-luxem">Luxem</a></div>
       </div>
 
-      <div class="card magic" id="thread-ritual">
+      <div class="card magic" id="thread-ritual" data-topics="party library">
         <h4>The Lost Tenuki Ritual</h4>
         <div class="meta">First raised: <a href="sessions.html#session-10">Session 10</a></div>
         <p class="card-bio">A record in the Professor's library confirmed the Tenuki once cast a mass ritual that held the Blight back from their homeland before the Devastation — but not how. In <a href="sessions.html#session-13">Session 13</a>, a book given to Quercucoonie by <a href="npcs.html#npc-ort">Ort</a> filled in the rest: <a href="lore.html#deity-orf">Orf</a> himself gave the Tenuki the spell and an artefact to protect the Lang Tree, and whatever that protection was, it's failing now. The why finally has an answer. The how to fix it still doesn't. In <a href="sessions.html#session-14">Session 14</a>, Quercucoonie took hope from it: if magic protected the forest once, perhaps it can be restored. In <a href="sessions.html#session-15">Session 15</a> he wondered whether the rest of the world could be healed the same way, giving people something worth fighting for.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="party.html#pc-quercucoonie">Quercucoonie</a><a class="tag" href="npcs.html#npc-ort">Ort</a></div>
       </div>
 
-      <div class="card magic" id="thread-deputation">
+      <div class="card magic" id="thread-deputation" data-topics="baron">
         <h4>The Baron's Deputation</h4>
         <div class="meta">First raised: <a href="sessions.html#session-13">Session 13</a></div>
         <p class="card-bio">The Professor offered the party five badges bearing the Baron's sigil: freedom to move through Abrams Rest, use magic openly, and bring Thallion and Verdant Shade into the city, in exchange for clearing a vault belonging to <a href="lore.html#lore-marhesh-dar">Marhesh Dar</a>. Chango accepted on the spot. In <a href="sessions.html#session-14">Session 14</a> the privileges held: Quercucoonie wears his badge openly, while Lira, Hylanku and Coren carry theirs unworn, and no one tried to take Thallion. Pok warned Hylanku the offer can't be trusted. Lira said she'd be there when needed, and Hylanku will do whatever brings him closer to Foxfire. No formal answer yet, and no deadline but the mine's own progress, about a month off. In <a href="sessions.html#session-15">Session 15</a> the party settled on how to use it: clear the vault, earn the promised meeting with the Baron, win his trust, and kill him. In <a href="sessions.html#session-16">Session 16</a>, after Nathan's death, they agreed that as far as the Baron is concerned they remain his loyal deputies.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a><a class="tag" href="party.html#pc-chango">Chango</a></div>
       </div>
 
-      <div class="card" id="thread-vault">
+      <div class="card" id="thread-vault" data-topics="baron below">
         <h4>The Vault of Marhesh Dar</h4>
         <div class="meta">First raised: <a href="sessions.html#session-13">Session 13</a></div>
         <p class="card-bio">Believed to hold a substantial quantity of magicite, and likely more besides — a trial-vault left by a king remembered for testing people purely for his own amusement. The Baron wants it cleared and would rather spend the party's lives on it than his own soldiers'.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="world.html#loc-vault-marhesh-dar">The Vault</a></div>
       </div>
 
-      <div class="card magic" id="thread-callow-message">
+      <div class="card magic" id="thread-callow-message" data-topics="party">
         <h4>Callow May's Message</h4>
         <div class="meta">First raised: <a href="sessions.html#session-13">Session 13</a></div>
         <p class="card-bio">Relayed through the Professor rather than delivered in person: "Dinner will always be on the table." Coren told him she could choke on it. She hasn't said anything since — but she's clearly still watching, and still waiting. In <a href="sessions.html#session-15">Session 15</a> she called to him in a dream, and he woke shouting back at her.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-callow-may">Callow May</a><a class="tag" href="party.html#pc-coren">Coren</a></div>
       </div>
 
-      <div class="card magic" id="thread-knives-revival">
+      <div class="card magic" id="thread-knives-revival" data-topics="uprising">
         <h4>Reviving the Silent Knives</h4>
         <div class="meta">First raised: <a href="sessions.html#session-14">Session 14</a></div>
         <p class="card-bio">Coren told Ressa that Jareth was alive and asked her to help bring the Silent Knives back: "I want to tear it all down." She refused outright ("count me out"), but pointed him to Pok and the private lounge at the Dancing Cat. Pok's instruction was to relax, and keep relaxing, until Ressa comes in. Coren and Quercucoonie say they'll do it with or without her. In <a href="sessions.html#session-15">Session 15</a> she came, heard the plan, and agreed to help. She'll gather allies, and she opened the Knives' last hidden cache for the party. In <a href="sessions.html#session-16">Session 16</a> she called them "chaos incarnate, but it seems to be working", and for the first time seemed to be looking to the party to lead.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a><a class="tag" href="npcs.html#npc-pok">Pok</a><a class="tag" href="world.html#faction-silent-knives">Silent Knives</a></div>
       </div>
 
-      <div class="card" id="thread-flat-visitor">
+      <div class="card" id="thread-flat-visitor" data-topics="party">
         <h4>Who Keeps Coming into the Flat?</h4>
         <div class="meta">First raised: <a href="sessions.html#session-14">Session 14</a></div>
         <p class="card-bio">While the party slept, someone entered the apartment and restocked it. None of them saw who. The door was also jammed shut the next day, though Quercucoonie, as a crowbar, solved that. In <a href="sessions.html#session-16">Session 16</a> someone had been in again, this time cleaning the place while the party were out.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="world.html#loc-cobbles">The Cobbles</a></div>
       </div>
 
-      <div class="card" id="thread-old-bull-emblem">
+      <div class="card" id="thread-old-bull-emblem" data-topics="party">
         <h4>Why Did Old Bull Carry the Emblem?</h4>
         <div class="meta">First raised: <a href="sessions.html#session-14">Session 14</a></div>
         <p class="card-bio">The Horns of Bos belonged to a minotaur order that vanished before the Great Devastation, and the amulet found in the Library was the First Horn's. Hylanku wonders why Old Bull carried an emblem tied to that forgotten history, and what it means for him. In <a href="sessions.html#session-15">Session 15</a>, back at the safehouse, the Horns of Bos medallion grew warm against his chest. In <a href="sessions.html#session-16">Session 16</a>, meditating with the medallion and Jarák's emblem, he sensed it had warmed because of the decisions they made with Ressa. Someone, or something, seemed to be impressed.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-old-bull">Old Bull</a><a class="tag" href="world.html#item-horns-of-bos">Horns of Bos</a><a class="tag" href="party.html#pc-hylanku">Hylanku</a></div>
       </div>
 
-      <div class="card magic" id="thread-boomsalt">
+      <div class="card magic" id="thread-boomsalt" data-topics="uprising">
         <h4>Winning Boomsalt</h4>
         <div class="meta">First raised: <a href="sessions.html#session-15">Session 15</a></div>
         <p class="card-bio">Boomsalt mines black powder and makes firearms, and its mayor, <a href="npcs.html#npc-tadrar">Tadrar Glycerin</a>, was a Silent Knife who escaped the night of the uprising. Five years ago the Knives nearly had his town's support. Ressa will write him a letter when the party is ready to leave for Boomsalt, and the Allies' Kerchiefs may show him who they are. Convincing him will be up to them.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-tadrar">Tadrar Glycerin</a><a class="tag" href="world.html#loc-boomsalt">Boomsalt</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a></div>
       </div>
 
-      <div class="card" id="thread-fingers">
+      <div class="card" id="thread-fingers" data-topics="uprising">
         <h4>Cutting Off the Fingers</h4>
         <div class="meta">First raised: <a href="sessions.html#session-15">Session 15</a></div>
         <p class="card-bio">To break a fist, you cut off the fingers. Five years ago the Silent Knives found no one willing to side with them in <a href="world.html#loc-inis-town">Inis Town</a> or in <a href="world.html#loc-hindaly">Hindaly</a>, where the lumber comes from. If all three towns, Boomsalt included, can be brought onside this time, the party stands a chance. Failing that, they could try to stop supplies reaching Abrams Rest.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="world.html#loc-inis-town">Inis Town</a><a class="tag" href="world.html#loc-hindaly">Hindaly</a></div>
       </div>
 
-      <div class="card" id="thread-the-people">
+      <div class="card" id="thread-the-people" data-topics="uprising">
         <h4>What About the People?</h4>
         <div class="meta">First raised: <a href="sessions.html#session-15">Session 15</a></div>
         <p class="card-bio">Ressa's question. The people of Abrams Rest remember what happened to the Silent Knives, many have resigned themselves to things as they are, and they might panic at the first sign of another uprising. Ressa won't lead them. Lira suggested speaking to <a href="npcs.html#npc-elder-lorna">the elder of the Church of Abram</a>, someone the people look up to, and Quercucoonie hopes that seeing the land healed might give them something to fight for. The Baron's children would still have to be dealt with. In <a href="sessions.html#session-16">Session 16</a> the Baron's declaration of war met a decidedly mixed reception, and the party spent Nathan's wake spreading doubt about his story. By last orders the mourners seemed less sure of Nathan's guilt, and of the Baron's grip. Elder Lorna led the funeral, with Ressa at her side.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-elder-lorna">Elder Lorna</a><a class="tag" href="npcs.html#npc-selene">Selene</a><a class="tag" href="npcs.html#npc-lorcend">Lorcend</a></div>
       </div>
 
-      <div class="card" id="thread-darklands-teams">
+      <div class="card" id="thread-darklands-teams" data-topics="below baron">
         <h4>The Baron's Lost Teams</h4>
         <div class="meta">First raised: <a href="sessions.html#session-15">Session 15</a></div>
         <p class="card-bio">Phil learned that the Baron has been sending teams into <a href="world.html#loc-darklands">the Darklands</a>, a place so vast it's practically a continent. None of them have come back. Quercucoonie means to investigate the Drop himself, and has invited Phil along. In <a href="sessions.html#session-16">Session 16</a> the Baron declared war on the Darklands. At the wake, Phil spread the rumour that the Baron's men don't want to be sent into the Underdark and are turning against him.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="world.html#loc-darklands">The Darklands</a><a class="tag" href="party.html#pc-phil">Phil Philliamson</a></div>
       </div>
 
-      <div class="card" id="thread-kerchiefs">
+      <div class="card" id="thread-kerchiefs" data-topics="uprising">
         <h4>A New Sign for the Knives</h4>
         <div class="meta">First raised: <a href="sessions.html#session-15">Session 15</a></div>
         <p class="card-bio">The Silent Knives recognised one another by their <a href="world.html#item-allies-kerchiefs">Allies' Kerchiefs</a>, but Hylanku wondered who else might know the symbol. Ressa conceded it may be compromised, and thinks she knows a way to change it. The party also still needs to agree a code word for the Dancing Cat. In <a href="sessions.html#session-16">Session 16</a> Phil wore one at the wake before word could get out, looking for old friends of the Knives, and the party took up a second sign: a lightning bolt on the walls.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="world.html#item-allies-kerchiefs">Allies' Kerchiefs</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a></div>
       </div>
 
-      <div class="card magic" id="thread-light-touches">
+      <div class="card magic" id="thread-light-touches" data-topics="uprising">
         <h4>Light Touches the Righteous</h4>
         <div class="meta">First raised: <a href="sessions.html#session-16">Session 16</a></div>
         <p class="card-bio">The Baron made sure the whole funeral had a good view of Nathan's execution, so the whole funeral also saw someone kill Nathan under the Baron's nose before Lorcend could. The party mean to make him a martyr: a single bolt of lightning scrawled on walls around the city, and four words to pass on, "Light touches the righteous." The wake was their first attempt, and it seemed to work. Ressa warned that people believe what the Baron tells them, so the story has to move fast.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-nathan">Nathan Indiana Croft</a><a class="tag" href="world.html#faction-silent-knives">Silent Knives</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a></div>
       </div>
 
-      <div class="card magic" id="thread-new-management">
+      <div class="card magic" id="thread-new-management" data-topics="uprising baron">
         <h4>Under New Management</h4>
         <div class="meta">First raised: <a href="sessions.html#session-16">Session 16</a></div>
         <p class="card-bio">"They won't let that go," Ressa said. "They'll be looking for whoever that was." After hours, <a href="npcs.html#npc-logan">Logan</a> came to the Dancing Cat with five guards, asking who performed the Thunderstrike spell and where they are, and passing on the Baron's threat to rethink Ressa's place in "our organisation". She refused to talk. Logan drew his sword and declared the Dancing Cat under new management. Quercucoonie lay ten feet away disguised as a bar mat, and Coren opened the lounge door: "You don't want to do that."</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-logan">Logan</a><a class="tag" href="world.html#loc-dancing-cat">The Dancing Cat</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a><a class="tag" href="npcs.html#npc-pok">Pok</a></div>
       </div>
 
-      <div class="card" id="thread-war">
+      <div class="card" id="thread-war" data-topics="baron below">
         <h4>The Baron's War</h4>
         <div class="meta">First raised: <a href="sessions.html#session-16">Session 16</a></div>
         <p class="card-bio">From his platform at the funeral, the Baron's projection declared: "WE ARE AT WAR!" His enemy is whoever lives beneath, the force that sent the bats and, he claims, bought Nathan's betrayal to keep what is in the mines for themselves. His teams sent into the Darklands have never come back.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-baron">Baron Maxim Von Basten</a><a class="tag" href="world.html#loc-darklands">The Darklands</a><a class="tag" href="npcs.html#npc-red-rider">Red Rider</a></div>
       </div>
 
-      <div class="card magic" id="thread-orf-pages">
+      <div class="card magic" id="thread-orf-pages" data-topics="party library">
         <h4>The Blank Pages</h4>
         <div class="meta">First raised: <a href="sessions.html#session-16">Session 16</a></div>
         <p class="card-bio">The last three pages of the book of Orf that Ort gave Quercucoonie are blank. When he runs his fingers over the paper, he can feel magic.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="party.html#pc-quercucoonie">Quercucoonie</a><a class="tag" href="npcs.html#npc-ort">Ort</a><a class="tag" href="lore.html#deity-orf">Orf</a></div>
       </div>
 
-      <div class="card" id="thread-old-bull-guardian">
+      <div class="card" id="thread-old-bull-guardian" data-topics="library party">
         <h4>Old Bull's Guardian</h4>
         <div class="meta">First raised: <a href="sessions.html#session-10">Session 10</a></div>
         <p class="card-bio">The Professor's journal on Subject 469 describes stripping Old Bull's body to the bone and binding what was left with necromantic magic — a new guard, following every command with nothing of who he used to be left in it. In <a href="sessions.html#session-13">Session 13</a>, the Professor confirmed it himself to Hylanku's face — delighted to finally learn Old Bull's name, and admitting plainly that he'd used his bones for another experiment since. The party still hasn't met whatever he became.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-old-bull">Old Bull</a><a class="tag" href="lore.html#subject-469">Subject 469</a></div>
       </div>
 
-      <div class="card" id="thread-old-bull-axe">
+      <div class="card" id="thread-old-bull-axe" data-topics="library party">
         <h4>Old Bull's Axe</h4>
         <div class="meta">First raised: <a href="sessions.html#session-13">Session 13</a></div>
         <p class="card-bio">The Professor doesn't have it. Asked directly by Hylanku, he said Old Bull still does — whatever that means for a dead minotaur's war axe. No one's explained it yet, and the party hasn't gone looking.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-old-bull">Old Bull</a><a class="tag" href="party.html#pc-hylanku">Hylanku</a></div>
       </div>
 
-      <div class="card magic" id="thread-jareth-weapon">
+      <div class="card magic" id="thread-jareth-weapon" data-topics="library party">
         <h4>What Jareth Is Becoming</h4>
         <div class="meta">First raised: <a href="sessions.html#session-10">Session 10</a></div>
         <p class="card-bio">The same journal that confirmed Jareth was alive also described what he's being turned into: pieces of him replaced with parts from larger creatures, dragon hide grafted on, the Professor calling him a possible "ultimate weapon" and a "replacement vessel." In <a href="sessions.html#session-13">Session 13</a>, the party finally saw him — bestial, suspended in a containment pod, his eyes open and empty. The Professor called him his finest creation, then corrected himself in front of Chango. He refuses to let him die, and says he no longer could even if he wanted to. In <a href="sessions.html#session-14">Session 14</a>, Coren drove a dagger through the drawing Jareth once made of him and renewed his promise: he will end this.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-jareth">Jareth</a><a class="tag" href="lore.html#subject-442">Subject 442</a></div>
       </div>
 
-      <div class="card magic" id="thread-ort">
+      <div class="card magic" id="thread-ort" data-topics="library">
         <h4>The Creature Called "Ort"</h4>
         <div class="meta">First raised: <a href="sessions.html#session-10">Session 10</a></div>
         <p class="card-bio">A half-melted, half-humanoid survivor of the Professor's experiments, found hiding in the library. For a long time, she could — or would — only say one word. In <a href="sessions.html#session-11">Session 11</a>, a child's diary was found in a bedroom below the library, the same word written over and over in increasingly frantic handwriting: <em>Oort. Ortt. Ortth.</em> Not proof it was Ort's own hand, but too close to be nothing.</p>
@@ -266,14 +308,14 @@
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="npcs.html#npc-ort">Ort</a></div>
       </div>
 
-      <div class="card magic" id="thread-portrait">
+      <div class="card magic" id="thread-portrait" data-topics="library">
         <h4>The Woman in the Portrait</h4>
         <div class="meta">First raised: <a href="sessions.html#session-11">Session 11</a></div>
         <p class="card-bio">A portrait fixed to a mirror in a hidden bedroom below the library — too exact to be painted, showing a young woman in an elegant red dress at a gathering of revelers dressed in black. Lira cast detect magic on it and found nothing in the portrait itself — but the casting seemed to open her senses to something else, twisted rather than cursed, coming from deeper in the complex.</p>
         <div class="tag-row"><span class="tag status-open">Open</span><a class="tag" href="world.html#loc-library">The Library</a></div>
       </div>
 
-      <div class="card magic" id="thread-tanks">
+      <div class="card magic" id="thread-tanks" data-topics="library">
         <h4>The Two Sealed Tanks</h4>
         <div class="meta">First raised: <a href="sessions.html#session-11">Session 11</a></div>
         <p class="card-bio">Of the eight tanks ringing the chamber below the library, six have opened — three crawling hands and severed heads, then three more holding a pair of festrogs and a herexen, all fought off across <a href="sessions.html#session-11">Session 11</a> and <a href="sessions.html#session-12">Session 12</a>. Two were never touched by the fighting and have never opened. What's inside them is still a complete unknown.</p>
@@ -409,9 +451,10 @@
 
   <section class="block" id="section-resolved">
     <h2 class="section-title">Resolved</h2>
+    <p class="qf-empty" hidden>No resolved threads match.</p>
     <div class="entry-list thread-list">
 
-      <div class="item" id="resolved-core">
+      <div class="item" id="resolved-core" data-topics="">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-01">Session 1</a> &middot; <a href="sessions.html#session-03">Session 3</a></div>
@@ -420,7 +463,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-goblin-killer">
+      <div class="item" id="resolved-goblin-killer" data-topics="">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-02">Session 2</a> &middot; <a href="sessions.html#session-04">Session 4</a></div>
@@ -429,7 +472,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-thallion">
+      <div class="item" id="resolved-thallion" data-topics="party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-05">Session 5</a></div>
@@ -438,7 +481,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-knives">
+      <div class="item" id="resolved-knives" data-topics="uprising">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-05">Session 5</a></div>
@@ -447,7 +490,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-riad">
+      <div class="item" id="resolved-riad" data-topics="baron">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-07">Session 7</a> &middot; <a href="sessions.html#session-08">Session 8</a></div>
@@ -456,7 +499,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-flat">
+      <div class="item" id="resolved-flat" data-topics="baron party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-08">Session 8</a></div>
@@ -465,7 +508,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-old-bull-killer">
+      <div class="item" id="resolved-old-bull-killer" data-topics="baron party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-09">Session 9</a> &middot; <a href="sessions.html#session-10">Session 10</a></div>
@@ -474,7 +517,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-jareth">
+      <div class="item" id="resolved-jareth" data-topics="library party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-05">Session 5</a> &middot; <a href="sessions.html#session-10">Session 10</a></div>
@@ -483,7 +526,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-mother">
+      <div class="item" id="resolved-mother" data-topics="party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-10">Session 10</a></div>
@@ -492,7 +535,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-combination">
+      <div class="item" id="resolved-combination" data-topics="library">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-10">Session 10</a></div>
@@ -501,7 +544,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-stairway">
+      <div class="item" id="resolved-stairway" data-topics="library">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-10">Session 10</a> &middot; <a href="sessions.html#session-11">Session 11</a></div>
@@ -510,7 +553,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-whispers">
+      <div class="item" id="resolved-whispers" data-topics="party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-04">Session 4</a> &middot; <a href="sessions.html#session-13">Session 13</a></div>
@@ -519,7 +562,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-coren-flight">
+      <div class="item" id="resolved-coren-flight" data-topics="party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-05">Session 5</a> &middot; <a href="sessions.html#session-13">Session 13</a></div>
@@ -528,7 +571,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-chango-origin">
+      <div class="item" id="resolved-chango-origin" data-topics="library party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-10">Session 10</a> &middot; <a href="sessions.html#session-11">Session 11</a> &middot; <a href="sessions.html#session-13">Session 13</a></div>
@@ -537,7 +580,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-dome">
+      <div class="item" id="resolved-dome" data-topics="library">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-11">Session 11</a> &middot; <a href="sessions.html#session-13">Session 13</a></div>
@@ -546,7 +589,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-foxfire-buyer">
+      <div class="item" id="resolved-foxfire-buyer" data-topics="baron party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-09">Session 9</a> &middot; <a href="sessions.html#session-16">Session 16</a></div>
@@ -555,7 +598,7 @@
         </div>
       </div>
 
-      <div class="item" id="resolved-chango-letter">
+      <div class="item" id="resolved-chango-letter" data-topics="party">
         <div class="check">&#10003;</div>
         <div class="item-body">
           <div class="thread-meta"><a href="sessions.html#session-14">Session 14</a> &middot; <a href="sessions.html#session-16">Session 16</a></div>
@@ -576,6 +619,61 @@
 
 <a href="#page-top" class="back-to-top" aria-label="Back to top">&#8593; TOP</a>
 
+<script>
+(function () {
+  var bar = document.getElementById('thread-filter'); if (!bar) return;
+  var openGrid = document.querySelector('#section-open-threads .card-grid');
+  var resList = document.querySelector('#section-resolved .thread-list');
+  if (!openGrid || !resList) return;
+  bar.hidden = false;
+  var items = [];
+  function maxSession(el) { var m = (el.innerHTML.match(/session-(\d\d)/g) || []).map(function (x) { return +x.slice(-2); }); return m.length ? Math.max.apply(null, m) : 0; }
+  [].slice.call(openGrid.children).forEach(function (el, i) { items.push({ el: el, open: true, i: i }); });
+  [].slice.call(resList.children).forEach(function (el, i) { items.push({ el: el, open: false, i: i }); });
+  var latest = 0;
+  items.forEach(function (it) {
+    it.topics = (it.el.getAttribute('data-topics') || '').split(' ').filter(Boolean);
+    it.last = maxSession(it.el); latest = Math.max(latest, it.last);
+    it.text = it.el.textContent.toLowerCase().replace(/\s+/g, ' ');
+    if (it.open) {
+      var meta = it.el.querySelector('.meta'), first = +((meta && meta.innerHTML.match(/session-(\d\d)/)) || [0, 0])[1];
+      if (meta && it.last > first) meta.insertAdjacentHTML('beforeend', '<span class="qf-last">Last moved: <a href="sessions.html#session-' + ('0' + it.last).slice(-2) + '">Session ' + it.last + '</a></span>');
+    }
+  });
+  bar.querySelector('.qf-latest').textContent = latest;
+  var input = bar.querySelector('input'), chips = [].slice.call(bar.querySelectorAll('.qf-chip')), segs = [].slice.call(bar.querySelectorAll('.qf-seg button'));
+  var count = bar.querySelector('.qf-count'), clear = bar.querySelector('.qf-clear');
+  var empties = document.querySelectorAll('.qf-empty');
+  var state = { topic: '', when: 'all', q: '' }, moved = false;
+  function matchWhen(it, w) { return w === 'all' || (w === 'recent' ? it.last === latest : it.last <= latest - 5); }
+  function matchQ(it) { return !state.q || state.q.split(/\s+/).every(function (w) { return it.text.indexOf(w) > -1; }); }
+  function apply() {
+    var shown = { o: 0, r: 0 }, tot = { o: 0, r: 0 };
+    var vis = [], hid = [];
+    items.forEach(function (it) {
+      var k = it.open ? 'o' : 'r'; tot[k]++;
+      var ok = (!state.topic || it.topics.indexOf(state.topic) > -1) && matchWhen(it, state.when) && matchQ(it);
+      it.el.hidden = !ok; if (ok) shown[k]++;
+      (ok ? vis : hid).push(it);
+    });
+    // keep visible open cards first so the colour checkerboard stays even
+    var filtered = state.topic || state.when !== 'all' || state.q;
+    if (filtered || moved) { vis.concat(hid).forEach(function (it) { (it.open ? openGrid : resList).appendChild(it.el); }); moved = !!filtered; }
+    empties[0].hidden = shown.o > 0; empties[1].hidden = shown.r > 0;
+    count.textContent = filtered ? 'Showing ' + shown.o + ' of ' + tot.o + ' open · ' + shown.r + ' of ' + tot.r + ' resolved' : tot.o + ' open · ' + tot.r + ' resolved';
+    clear.hidden = !filtered;
+    chips.forEach(function (c) {
+      var t = c.getAttribute('data-topic'), n = items.filter(function (it) { return it.open && (!t || it.topics.indexOf(t) > -1) && matchWhen(it, state.when) && matchQ(it); }).length;
+      c.querySelector('.qf-n').textContent = n; c.classList.toggle('is-empty', n === 0 && !c.classList.contains('is-on'));
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { state.topic = c.getAttribute('data-topic'); chips.forEach(function (x) { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }); apply(); }); });
+  segs.forEach(function (b) { b.addEventListener('click', function () { state.when = b.getAttribute('data-when'); segs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); apply(); }); });
+  var t; input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { state.q = input.value.trim().toLowerCase(); apply(); }, 120); });
+  clear.addEventListener('click', function () { input.value = ''; state = { topic: '', when: 'all', q: '' }; chips[0].click(); segs[0].click(); });
+  apply();
+})();
+</script>
 <script src="search-data.js"></script>
 <script src="search.js"></script>
 
