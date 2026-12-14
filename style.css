@@ -1277,3 +1277,19 @@ footer.site-footer {
 .home-grid .card:hover{border-color:rgba(207,154,76,.5)}
 .home-grid .card h4{margin-top:6px}
 .home-grid .card p{color:var(--bone-dim);font-size:.95rem;margin:8px 0 0}
+
+/* ---- page transitions ---- */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: vt-out .26s ease-in both; }
+::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.2,.7,.2,1) .06s both; }
+::view-transition-group(site-header) { animation-duration: .3s; }
+::view-transition-group(pf-hero) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+::view-transition-old(pf-hero), ::view-transition-new(pf-hero) { height: 100%; object-fit: cover; overflow: hidden; }
+::view-transition-group(pf-hero) { border-radius: 4px; overflow: hidden; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
