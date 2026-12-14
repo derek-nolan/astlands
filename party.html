@@ -252,7 +252,10 @@
   <section class="block">
     <div class="card-grid">
 
-      <div class="card magic" id="pc-karl">
+      <div class="card magic card-portrait-top" id="pc-karl">
+        <div class="card-portrait-wrap">
+          <img class="card-portrait" src="images/karl.png" alt="A hooded figure in shadow behind a DM screen, lit by a single candle">
+        </div>
         <h4>Karl</h4>
         <div class="meta">Dungeon Master</div>
         <p class="card-bio">Never seen in Abrams Rest, and yet nothing happens there without him. Every quota, every closed gate, every bat that falls out of a clear sky answers to him first. He built the Blighted West grain by grain, gave the Baron his cruelty and the Professor his curiosity, and has never once let the party see the whole map.</p>
@@ -280,7 +283,8 @@
   var groups = [
     { k: '', cards: mainCards.filter(function (c) { return !c.querySelector('.status-dead'); }) },
     { k: 'Companions', cards: byId(['pc-thallion', 'pc-verdant-shade']) },
-    { k: 'In memory', cards: [].slice.call(document.querySelectorAll('.card[id^="pc-"]')).filter(function (c) { return c.querySelector('.status-dead'); }) }
+    { k: 'In memory', cards: [].slice.call(document.querySelectorAll('.card[id^="pc-"]')).filter(function (c) { return c.querySelector('.status-dead'); }) },
+    { k: 'Behind the curtain', cards: byId(['pc-karl']) }
   ];
   var all = [];
   var cast = document.createElement('div'); cast.className = 'pf-cast'; cast.setAttribute('role', 'group'); cast.setAttribute('aria-label', 'The cast');
@@ -308,9 +312,9 @@
   main.parentNode.insertBefore(cast, main);
   main.parentNode.insertBefore(stage, main);
   // hide the now-empty sections and their dividers (Karl's stays)
-  [main, document.getElementById('section-familiars'), document.getElementById('section-roster')].forEach(function (el) {
+  [main, document.getElementById('section-familiars'), document.getElementById('section-roster'), document.getElementById('section-karl')].forEach(function (el) {
     if (!el) return; el.classList.add('pf-hide');
-    var nx = el.nextElementSibling; if (el.id === 'section-familiars' && nx) nx.classList.add('pf-hide');
+    var nx = el.nextElementSibling; if ((el.id === 'section-familiars' || el.id === 'section-karl') && nx) nx.classList.add('pf-hide');
     var pv = el.previousElementSibling; if (el.id === 'section-roster' && pv && pv.classList.contains('divider')) pv.classList.add('pf-hide');
   });
   document.body.classList.add('pf-on');

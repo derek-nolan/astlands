@@ -55,6 +55,20 @@
 .film .hl-more{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
 .film:hover .hl-more{color:var(--brass)}
 /* act posters */
+.nw{margin:46px 0 0;padding:20px 22px 18px;background:var(--char-2);border:1px solid rgba(207,154,76,.2);border-left:3px solid var(--rust)}
+.nw-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 14px}
+.nw-t{font-family:var(--font-display);font-size:1.35rem;color:var(--bone);margin:0}
+.nw-s{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+.nw-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 22px}
+.nw-k{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:0 0 8px}
+.nw-k b{font-weight:400;color:var(--bone-dim);margin-left:6px}
+.nw ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.nw li{font-size:.98rem;line-height:1.35;color:var(--bone-dim)}
+.nw li a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(207,154,76,.3)}
+.nw li a:hover{color:var(--brass);border-color:var(--brass)}
+.nw li i{font-style:normal;color:var(--bone-dim);font-size:.86rem}
+@media (max-width:820px){.nw-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.nw{padding:16px 16px 14px}.nw-g{grid-template-columns:1fr}}
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 0}
 .poster{position:relative;aspect-ratio:3/4.2;overflow:hidden;border:1px solid rgba(207,154,76,.25);background:#000;color:inherit;text-decoration:none}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease-out,filter .6s;filter:brightness(.72) saturate(.85)}
@@ -122,6 +136,35 @@
 </a>
 
 <main class="wrap">
+
+  <section class="nw" aria-labelledby="nw-title">
+    <div class="nw-h"><h2 class="nw-t" id="nw-title">New since Session 15</h2><span class="nw-s">Added with Session 16</span></div>
+    <div class="nw-g">
+      <div><p class="nw-k">New threads<b>4</b></p><ul>
+        <li><a href="quests.html#thread-light-touches">Light Touches the Righteous</a></li>
+        <li><a href="quests.html#thread-new-management">Under New Management</a></li>
+        <li><a href="quests.html#thread-war">The Baron&rsquo;s War</a></li>
+        <li><a href="quests.html#thread-orf-pages">The Blank Pages</a></li>
+      </ul></div>
+      <div><p class="nw-k">Resolved<b>2</b></p><ul>
+        <li><a href="quests.html#resolved-foxfire-buyer">Who Bought Foxfire</a></li>
+        <li><a href="quests.html#resolved-chango-letter">Reaching Chango</a></li>
+      </ul></div>
+      <div><p class="nw-k">People</p><ul>
+        <li><a href="npcs.html#npc-logan">Logan</a> <i>&middot; new</i></li>
+        <li><a href="npcs.html#npc-elder-lorna">Elder Lorna</a> <i>&middot; named</i></li>
+        <li><a href="npcs.html#npc-nathan">Nathan Indiana Croft</a> <i>&middot; died</i></li>
+        <li><a href="party.html#pc-chango">Chango</a> <i>&middot; away</i></li>
+      </ul></div>
+      <div><p class="nw-k">World &amp; lore</p><ul>
+        <li><a href="world.html#loc-abram-causeway">Abram&rsquo;s Statue and the Causeway</a></li>
+        <li><a href="world.html#item-baron-platform">The Baron&rsquo;s Flying Platform</a></li>
+        <li><a href="lore.html#lore-calendar">The Reckoning of Years</a></li>
+        <li><a href="lore.html#lore-barons">The Barons of the Blighted West</a></li>
+        <li><a href="lore.html#deity-abram">Saint Abram</a> &middot; <a href="lore.html#deity-gossra">Gossra</a></li>
+      </ul></div>
+    </div>
+  </section>
 
   <div class="divider" style="margin-top:56px"><div class="gem"></div>THE STORY IN FOUR ACTS<div class="gem"></div></div>
   <div class="acts">
