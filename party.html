@@ -77,6 +77,27 @@
 }
 @media (prefers-reduced-motion: reduce) { .pf-ph, .pf-ph img { transition: none; } .pf-on .pf-stage > .card.is-on { animation: none; } }
 @media print { .pf-cast { display: none !important; } .pf-on .pf-stage > .card { display: block !important; } }
+/* expanded profiles */
+.pc-facts { margin: 0 0 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(207,154,76,.25); border-bottom: 1px solid rgba(207,154,76,.25); }
+.pc-facts > div { padding: 9px 16px 9px 0; margin-right: 16px; border-right: 1px solid rgba(207,154,76,.18); }
+.pc-facts > div:nth-child(3) { border-right: 0; margin-right: 0; }
+.pc-facts > div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.pc-facts > div.pc-wide { grid-column: 1 / -1; border-top: 1px solid rgba(207,154,76,.18); }
+.pc-facts dt { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin-bottom: 2px; }
+.pc-facts dd { margin: 0; color: var(--bone); font-size: .9rem; line-height: 1.45; }
+.card .pc-summary { color: var(--bone); font-size: 1.12rem !important; }
+.pc-h { font-family: var(--font-mono); font-size: .7rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); margin: 26px 0 12px; display: flex; align-items: center; gap: 12px; }
+.pc-h::after { content: ""; flex: 1; border-top: 1px dashed rgba(207,154,76,.3); }
+.pc-act { position: relative; padding-left: 18px; border-left: 2px solid rgba(193,85,42,.45); margin-bottom: 14px; }
+.pc-act-k { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--bone); margin-bottom: 4px; }
+.pc-act .card-bio { margin-bottom: 0; }
+.card ul.pc-moments { list-style: none; padding: 0; margin: 0; }
+.card ul.pc-moments li { margin-bottom: 10px; line-height: 1.62; }
+.pc-moments strong { color: var(--bone); }
+.pc-threads { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
+.pc-threads a { font-size: .95rem; }
+.pc-threads a::before { content: "\25B8 "; color: var(--rust); }
+@media (max-width: 700px) { .pc-facts { grid-template-columns: 1fr 1fr; } .pc-facts > div { border-right: 0; margin-right: 0; border-bottom: 1px solid rgba(207,154,76,.12); } .pc-facts > div:nth-child(2) { border-right: 0; } .pc-facts > div:nth-child(3) { grid-column: 1 / -1; } .pc-facts > div.pc-wide { border-top: 0; } .pc-facts > div:last-child { border-bottom: 0; } }
 </style>
 </head>
 <body id="page-top">
@@ -134,11 +155,33 @@
         </div>
         <h4>Coren Vael</h4>
         <div class="meta">Rogue <span class="sep">·</span> Human (Changeling)</div>
-        <p class="card-bio">One blue eye, one green, a mark of his birth lineage, and once a member of the Silent Knives. He fled Abrams Rest after a botched solo job, stabbing his partner Jareth mid-spell in their safehouse before running. Ressa told him what he came back to: the Knives wiped out, herself spared and made a foreman.</p>
-        <p class="card-bio">A journal on <a href="lore.html#subject-442">Subject 442</a> revealed what became of Jareth, and that Coren's mother is the hag Callow May. In <a href="sessions.html#session-13">Session 13</a> the Professor refused to let Jareth die, and Coren vowed "I will end this" before telling the party the truth: a changeling, and a blade meant to cut Callow May's grip from Jareth, not end him. He still wears Jareth's ring.</p>
-        <p class="card-bio">In <a href="sessions.html#session-14">Session 14</a> he stabbed Jareth's drawing of him through and asked Ressa to help revive the Silent Knives. He reached Level 3. In <a href="sessions.html#session-15">Session 15</a> Callow May called to him in a dream; that night he laid out the plan to kill the Baron, and Ressa gave him the <a href="world.html#item-boots-secret-blade">Boots of the Secret Blade</a>.</p>
-        <p class="card-bio">In <a href="sessions.html#session-16">Session 16</a> he stood beneath the arch at Luxem's funeral, helped clear the crowd after Nathan's death, and searched the body, finding nothing but rags. At the wake he slipped from group to group with his mismatched stare and a charming liar's talent. When Logan drew his sword on Ressa, Coren opened the lounge door: "You don't want to do that."</p>
-        <div class="tag-row"><a class="tag" href="world.html#faction-silent-knives">Silent Knives</a><a class="tag" href="world.html#faction-abrams-unrest">Abrams Unrest</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a><a class="tag" href="npcs.html#npc-jareth">Jareth</a><a class="tag" href="npcs.html#npc-callow-may">Callow May</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a></div>
+        <dl class="pc-facts">
+          <div><dt>From</dt><dd><a href="world.html#loc-dreadmere-marsh">Dreadmere Marsh</a></dd></div>
+          <div><dt>With the party</dt><dd>Since <a href="sessions.html#session-01">Session 1</a></dd></div>
+          <div><dt>Wants</dt><dd>An end for Jareth, and for the Baron</dd></div>
+          <div class="pc-wide"><dt>Carries</dt><dd>Jareth's ring, the <a href="world.html#item-boots-secret-blade">Boots of the Secret Blade</a>, a spacious pouch, and a deputy badge he never wears</dd></div>
+        </dl>
+        <p class="card-bio pc-summary">A changeling hiding from his mother, the sweet hag <a href="npcs.html#npc-callow-may">Callow May</a>, under a dead man's name. He came back to Abrams Rest chasing a rumour that <a href="npcs.html#npc-jareth">Jareth</a>, the partner he stabbed five years ago, was still alive. He was, after a fashion. Now Coren means to end what the Professor made of him, and to bring back the <a href="world.html#faction-silent-knives">Silent Knives</a> to tear down the Baron.</p>
+        <h5 class="pc-h">The story so far</h5>
+        <div class="pc-act"><span class="pc-act-k">Act I &middot; The Desert Rose</span>
+          <p class="card-bio">Around the first campfire he told the others only that he was chasing a rumour, then took first watch. At the goblin camp he and Hylanku stood over Luxem when the <a href="world.html#item-setantii">Setantii</a> dropped her. After the skeletons at the elf gate in <a href="sessions.html#session-04">Session 4</a>, he took first watch again, and began to hear whispers.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act II &middot; Abrams Rest</span>
+          <p class="card-bio">At the <a href="world.html#loc-dancing-cat">Dancing Cat</a>, <a href="npcs.html#npc-ressa">Ressa</a> told him the Knives were gone, and that nobody had heard Jareth was dead. Given a flat in the Cobbles in <a href="sessions.html#session-08">Session 8</a>, he found it was the very safehouse where he had stabbed Jareth, with a charcoal drawing of himself still hidden in Jareth's secret drawer. A cobbler told him <a href="npcs.html#npc-lorcend">Lorcend Von Basten</a> had taken Jareth's body to the <a href="world.html#loc-library">Library</a>, so Coren climbed it and broke a window latch to keep a way in.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act III &middot; The Library</span>
+          <p class="card-bio">He led the climb inside and found the journal on <a href="lore.html#subject-442">Subject 442</a>: Jareth, cursed by Callow May never to die and never to heal. In <a href="sessions.html#session-13">Session 13</a> the Professor raised what was left of him, rebuilt into a weapon, passed on his mother's message, and refused to let Jareth die. "I will end this."</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act IV &middot; The Knives Return</span>
+          <p class="card-bio">He drove a dagger through Jareth's drawing, reached Level 3, and asked Ressa to help revive the Knives: "I want to tear it all down." She refused, until he and Quercucoonie laid out how they would kill the Baron in <a href="sessions.html#session-15">Session 15</a>. Then she agreed, and gave him the boots of the Knives' last leader. In <a href="sessions.html#session-16">Session 16</a> he watched Nathan die on the Baron's platform and searched the body, finding nothing but rags.</p></div>
+        <h5 class="pc-h">Defining moments</h5>
+        <ul class="pc-moments">
+          <li><strong>Holding the gate.</strong> When the bats came down on the Colosseum, Coren held the gate while the others got out, then shut it behind them. <a href="sessions.html#session-05">Session 5</a></li>
+          <li><strong>"Shut your fucking undead mouth."</strong> His answer to the screaming Herexen in the Professor's examination, before charging it. <a href="sessions.html#session-12">Session 12</a></li>
+          <li><strong>The truth, at last.</strong> A father who gave him a silvered blade, a stolen name that silenced the marsh, and a blade meant to cut Callow May out of Jareth that struck Jareth instead. <a href="sessions.html#session-13">Session 13</a></li>
+          <li><strong>"You don't want to do that."</strong> After a night working the wake with his mismatched stare, he opened the lounge door on Logan's drawn sword. <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Open threads</h5>
+        <p class="pc-threads"><a href="quests.html#thread-callow-message">Callow May's Message</a><a href="quests.html#thread-jareth-weapon">What Jareth Is Becoming</a><a href="quests.html#thread-knives-revival">Reviving the Silent Knives</a><a href="quests.html#thread-deputation">The Baron's Deputation</a><a href="quests.html#thread-new-management">Under New Management</a></p>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><a class="tag" href="npcs.html#npc-jareth">Jareth</a><a class="tag" href="npcs.html#npc-callow-may">Callow May</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a><a class="tag" href="npcs.html#npc-lorcend">Lorcend Von Basten</a><a class="tag" href="world.html#faction-silent-knives">Silent Knives</a></div>
       </div>
 
       <div class="card card-portrait-top" id="pc-hylanku">
@@ -147,11 +190,33 @@
         </div>
         <h4>Hylanku Lonehorn</h4>
         <div class="meta">Champion <span class="sep">·</span> Minotaur</div>
-        <p class="card-bio">His left horn was shattered by the same bullet that killed <a href="npcs.html#npc-old-bull">Old Bull</a>, the minotaur who found him feral at the Coccium Ruins and raised him. He speaks in blunt, almost neanderthal common. After failing to protect the party from the bats, a prayer to Jarák answered with the blessed one devotion and deeper healing magic.</p>
-        <p class="card-bio">In <a href="sessions.html#session-10">Session 10</a> he told the party how Old Bull died shielding <a href="npcs.html#npc-foxfire">Foxfire</a>, a red-haired mage, from the Baron's men, and that the killer was <a href="npcs.html#npc-lorcend">Lorcend Von Basten</a>. He hasn't stopped looking for her.</p>
-        <p class="card-bio">Beneath the library he found Old Bull's bones in a guardian construct, and learned the <a href="world.html#item-horns-of-bos">Horns of Bos</a> amulet was the First Horn's. In <a href="sessions.html#session-14">Session 14</a> he felt Jarák straining to reach him and reached Level 3. In <a href="sessions.html#session-15">Session 15</a> he made collars at Yangu's smithy, and the Horns of Bos medallion grew warm against his chest.</p>
-        <p class="card-bio">In <a href="sessions.html#session-16">Session 16</a> he sensed that warmth came from the choices made with Ressa: someone, or something, was impressed. He laid Luxem on the water at her funeral. When Lorcend raised his sword over Nathan, Hylanku asked Ressa if there was anything they could do, and stood rigid as she told him no. The man who killed Old Bull never even noticed him, and beside Lorcend stood <a href="npcs.html#npc-logan">Logan</a>, the man who bought Foxfire. At the wake he bought a raucous table a round to help his story along.</p>
-        <div class="tag-row"><a class="tag" href="world.html#faction-abrams-unrest">Abrams Unrest</a><a class="tag" href="npcs.html#npc-old-bull">Old Bull</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a><a class="tag" href="npcs.html#npc-yangu">Yangu</a><a class="tag" href="npcs.html#npc-foxfire">Foxfire</a><a class="tag" href="npcs.html#npc-lorcend">Lorcend Von Basten</a></div>
+        <dl class="pc-facts">
+          <div><dt>From</dt><dd>Found at the Coccium Ruins</dd></div>
+          <div><dt>With the party</dt><dd>Since <a href="sessions.html#session-01">Session 1</a></dd></div>
+          <div><dt>Wants</dt><dd>Foxfire, found and free</dd></div>
+          <div class="pc-wide"><dt>Carries</dt><dd>Old Bull's emblem of <a href="lore.html#deity-jarak">Jarák</a>, the medallion of the <a href="world.html#item-horns-of-bos">Horns of Bos</a>, Yangu's half plate, the wristbands of his old manacles, and a deputy badge he never wears</dd></div>
+        </dl>
+        <p class="card-bio pc-summary">A minotaur with no memory before the Coccium Ruins, raised by <a href="npcs.html#npc-old-bull">Old Bull</a> and taught to pray to Jarák. The bullet that killed Old Bull shattered Hylanku's left horn, and the Baron's men put him in chains. He's here to find <a href="npcs.html#npc-foxfire">Foxfire</a>, the friend he lost that day, and he has come to believe that Jarák is reaching back for him.</p>
+        <h5 class="pc-h">The story so far</h5>
+        <div class="pc-act"><span class="pc-act-k">Act I &middot; The Desert Rose</span>
+          <p class="card-bio">Around the first campfire he said something only Lira understood: he too was looking for someone he had lost. He carried the unconscious Luxem back from the goblin camp, and at the elf gate in <a href="sessions.html#session-04">Session 4</a> put himself between the skeletons and everyone else, barely staying on his feet.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act II &middot; Abrams Rest</span>
+          <p class="card-bio">When the bats tore into the Colosseum, he carried Quercucoonie and Chango out and laid Lira on Thallion's back. Ashamed he hadn't protected them better, he prayed with Old Bull's emblem, and Jarák answered with healing magic. In the Cobbles he asked collared mages about a red-haired elf; one couldn't even tell him her own name. In <a href="sessions.html#session-09">Session 9</a> he learned Foxfire had been bought by a buzz-cut man who works for the Baron, and found Luxem dead.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act III &middot; The Library</span>
+          <p class="card-bio">In <a href="sessions.html#session-10">Session 10</a> he told the party his story and named Old Bull's killer: <a href="npcs.html#npc-lorcend">Lorcend Von Basten</a>. Getting Foxfire to safety, he said, mattered more than revenge. He cracked the Library's combination and held up Jarák's emblem to drive back the undead below. The Professor told him Old Bull's bones had gone into another experiment, and Hylanku saw Old Bull's horn on Jareth. When he asked about Foxfire, the Professor smiled.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act IV &middot; The Knives Return</span>
+          <p class="card-bio">Jarák's light came again, straining to reach him, and he reached Level 3. He wrapped Luxem with Lira, refused to wear the Baron's badge, and asked Ressa for an introduction to the mayor of Boomsalt. In <a href="sessions.html#session-16">Session 16</a> he stood rigid as Lorcend raised his sword over Nathan. The man who killed Old Bull never even noticed him.</p></div>
+        <h5 class="pc-h">Defining moments</h5>
+        <ul class="pc-moments">
+          <li><strong>Horns first.</strong> Hylanku killed the bat in the Riad by goring it, tearing through its chin and throwing it into the water. <a href="sessions.html#session-08">Session 8</a></li>
+          <li><strong>A reminder.</strong> He had Yangu break the chain between his manacles, but kept the wristbands on, so he wouldn't forget. <a href="sessions.html#session-09">Session 9</a></li>
+          <li><strong>Enough.</strong> After watching Lira go down twice, he charged the last festrog and carried it bodily across the chamber into a tank. <a href="sessions.html#session-12">Session 12</a></li>
+          <li><strong>Stone into dust.</strong> Told what had become of Old Bull, he hurled a slab of stone at the Professor. It burst into dust, and left not a mark on him. <a href="sessions.html#session-13">Session 13</a></li>
+        </ul>
+        <h5 class="pc-h">Open threads</h5>
+        <p class="pc-threads"><a href="quests.html#thread-foxfire">Finding Foxfire</a><a href="quests.html#thread-old-bull-emblem">Why Did Old Bull Carry the Emblem?</a><a href="quests.html#thread-old-bull-guardian">Old Bull's Guardian</a><a href="quests.html#thread-old-bull-axe">Old Bull's Axe</a><a href="quests.html#thread-boomsalt">Winning Boomsalt</a></p>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><a class="tag" href="npcs.html#npc-old-bull">Old Bull</a><a class="tag" href="npcs.html#npc-foxfire">Foxfire</a><a class="tag" href="npcs.html#npc-lorcend">Lorcend Von Basten</a><a class="tag" href="npcs.html#npc-logan">Logan</a><a class="tag" href="npcs.html#npc-yangu">Yangu</a><a class="tag" href="lore.html#deity-jarak">Jarák</a></div>
       </div>
 
       <div class="card magic card-portrait-top" id="pc-lira">
@@ -160,11 +225,33 @@
         </div>
         <h4>Lira Cervan</h4>
         <div class="meta">Druid <span class="sep">·</span> Elf</div>
-        <p class="card-bio">Came to Abrams Rest looking for her elk, Thallion, and enlisted the party to help win him back in a Colosseum fight, successfully. She keeps him tucked inside her hat when he's not needed; antlers appear on the brim the moment he vanishes into it. Home is the Dead Woods, whenever she makes it back.</p>
-        <p class="card-bio">She has helped wrap the city's dead for its <a href="lore.html#lore-funeral-rites">funeral rites</a>, and planted distrust of the guards who let the bat attack happen. Beneath the Professor's library she found the hidden catch behind a false book spine, and a festrog dropped her twice in the tank chamber.</p>
-        <p class="card-bio">In <a href="sessions.html#session-13">Session 13</a> she set the party's course after facing the Professor. In <a href="sessions.html#session-14">Session 14</a> she reached Level 3 and sang Luxem an elven farewell. In <a href="sessions.html#session-15">Session 15</a> she named Elder Lorna as someone the people look up to, and told Ressa they owed it to every creature beneath the Library.</p>
-        <p class="card-bio">In <a href="sessions.html#session-16">Session 16</a> she rode Thallion in the funeral procession, and with Hylanku laid Luxem on the water, bidding her farewell in Common and Elvish. Luxem was the only other elf she had known beyond her parents. When Nathan died, she moved the crowd back for their own safety, and at the wake she told anyone who'd listen that lightning simply doesn't behave like that: someone did it.</p>
-        <div class="tag-row"><a class="tag" href="world.html#faction-abrams-unrest">Abrams Unrest</a><a class="tag" href="party.html#pc-thallion">Familiar: Thallion</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a><a class="tag" href="party.html#pc-verdant-shade">Verdant Shade</a></div>
+        <dl class="pc-facts">
+          <div><dt>From</dt><dd>The Dead Woods</dd></div>
+          <div><dt>With the party</dt><dd>Since <a href="sessions.html#session-01">Session 1</a></dd></div>
+          <div><dt>Wants</dt><dd>Thallion safe, and never taken again</dd></div>
+          <div class="pc-wide"><dt>Carries</dt><dd>Thallion, in her hat; the healer's gloves from the Riad; a jar of dust for fortunes; and a deputy badge she never wears</dd></div>
+        </dl>
+        <p class="card-bio pc-summary">An elf from the Dead Woods, raised by two great druids who taught her how the world used to be. She came to Abrams Rest for one thing, <a href="party.html#pc-thallion">Thallion</a>, and won him back in the Colosseum. Beneath the Library her magic answered in ways it never had before, first twisted and then healing, and the quiet druid came out of it with a harder edge.</p>
+        <h5 class="pc-h">The story so far</h5>
+        <div class="pc-act"><span class="pc-act-k">Act I &middot; The Desert Rose</span>
+          <p class="card-bio">On the train she dressed Luxem's wounds with mud, which Luxem only grudgingly accepted. Around the campfire she said she was looking for something important she had lost. At the goblin camp she and Hylanku freed the raptors left locked in their cages.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act II &middot; Abrams Rest</span>
+          <p class="card-bio">At the Colosseum she found what she'd come for, marked for the Professor. She fought to win Thallion back, and he ran straight to her, moments before the bats came down and she fell; Thallion carried her out. She told Ressa no one would be taking him again, named Nar-Voth as a region of the Darklands, and from then on kept him in her hat. In <a href="sessions.html#session-09">Session 9</a> she helped wrap the city's dead and quietly turned the mourners against the guards.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act III &middot; The Library</span>
+          <p class="card-bio">She tried to reach <a href="npcs.html#npc-ort">Ort</a>, found the false book that opened the way to the tank chamber, and sensed twisted magic beyond it. In the Professor's examination her summoning came out corrupted, rats with pigeons' wings, and a festrog dropped her twice. In <a href="sessions.html#session-13">Session 13</a> she asked the Professor why he had taken Thallion, and helped bring Chango back to himself.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act IV &middot; The Knives Return</span>
+          <p class="card-bio">She reached Level 3 and sang Luxem an elven farewell while wrapping her. Asked if she would work for the Professor, she said only, "I'll be there when I'm needed." In <a href="sessions.html#session-15">Session 15</a> she suggested <a href="npcs.html#npc-elder-lorna">Elder Lorna</a> as someone the people trust, and in <a href="sessions.html#session-16">Session 16</a> she laid Luxem on the water and said goodbye in Common and Elvish.</p></div>
+        <h5 class="pc-h">Defining moments</h5>
+        <ul class="pc-moments">
+          <li><strong>A spark.</strong> <a href="npcs.html#npc-jane">Jane</a>, drunk and grieving in the desert, wouldn't talk to anyone. Lira got through to her, and gave her some spark of life back. <a href="sessions.html#session-02">Session 2</a></li>
+          <li><strong>The green wave.</strong> Down for the second time, she lay on the floor until green smoke rose beneath her and burst outwards, healing the party and killing the Herexen. <a href="sessions.html#session-12">Session 12</a></li>
+          <li><strong>"We need to rest, we need to gather materials and then we make a plan."</strong> Said with a directness that was unusual for her, after the Professor. <a href="sessions.html#session-13">Session 13</a></li>
+          <li><strong>Lightning doesn't do that.</strong> At Nathan's wake she told anyone who'd listen that lightning simply doesn't behave like that. Someone had done it. <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Open threads</h5>
+        <p class="pc-threads"><a href="quests.html#thread-luxem">Why Luxem Died</a><a href="quests.html#thread-the-people">What About the People?</a><a href="quests.html#thread-ort">The Creature Called "Ort"</a><a href="quests.html#thread-deputation">The Baron's Deputation</a></p>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><a class="tag" href="party.html#pc-thallion">Familiar: Thallion</a><a class="tag" href="party.html#pc-luxem">Luxem</a><a class="tag" href="npcs.html#npc-elder-lorna">Elder Lorna</a><a class="tag" href="npcs.html#npc-jane">Jane</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a></div>
       </div>
 
       <div class="card magic card-portrait-top" id="pc-phil">
@@ -173,11 +260,31 @@
         </div>
         <h4>Phil Philliamson</h4>
         <div class="meta">Gunslinger <span class="sep">·</span> Human</div>
-        <p class="card-bio">Met the party the moment they stepped off the Desert Rose, sent to guide them through the Hexes. A benefactor paid him to watch them, though he's never said who; in <a href="sessions.html#session-15">Session 15</a> he confirmed it wasn't the Baron. Nicknamed "Crosswind Phil" for the kind of shot he can make.</p>
-        <p class="card-bio">An old injury left a scar across his face, and the magic that saved his life is still in it: the scar flashes blue and whispers at the mention of magic. He wants the Baron gone. In the Colosseum he killed three champions, then shot a bat out of the sky before he fled.</p>
-        <p class="card-bio">He resurfaced in Session 15 with news that the Baron's teams sent into the Darklands never come back, sat in on the plan to bring the Baron down, and now travels with the party.</p>
-        <p class="card-bio">In <a href="sessions.html#session-16">Session 16</a> he watched Luxem's funeral from the right of the archway. At the wake he wore an Allies' Kerchief to see whether any old friends of the Knives were in the bar, then played a convincing drunk, spreading the rumour that the Baron's men didn't want to be sent into the Underdark and were turning against him. By closing time he was no longer pretending.</p>
-        <div class="tag-row"><a class="tag" href="world.html#faction-abrams-unrest">Abrams Unrest</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a><a class="tag" href="quests.html#thread-phil">Who Paid Phil</a></div>
+        <dl class="pc-facts">
+          <div><dt>From</dt><dd>Unknown</dd></div>
+          <div><dt>With the party</dt><dd>Since <a href="sessions.html#session-05">Session 5</a>, on and off</dd></div>
+          <div><dt>Wants</dt><dd>The Baron gone, and his reign of terror with him</dd></div>
+          <div class="pc-wide"><dt>Carries</dt><dd>His guns, an <a href="world.html#item-allies-kerchiefs">Allies' Kerchief</a>, and a scar full of the magic that saved his life</dd></div>
+        </dl>
+        <p class="card-bio pc-summary">"Crosswind Phil", a marksman who met the party off the Desert Rose because someone paid him to watch them. He still won't say who, only that it wasn't the Baron. An old injury nearly killed him; magic saved him, and the scar it left flashes blue and whispers whenever magic is mentioned. He wants the Baron gone, and since <a href="sessions.html#session-15">Session 15</a> he's been helping to make it happen.</p>
+        <h5 class="pc-h">The story so far</h5>
+        <div class="pc-act"><span class="pc-act-k">Act II &middot; Abrams Rest</span>
+          <p class="card-bio">He met the party in the Hexes and guided them through the city, sent them to the Dancing Cat for work, and suggested there were ways into the Cobbles without a pass. Asked who was paying him, he wouldn't say. He did let slip that he wanted to overthrow the Baron, and when Quercucoonie asked about using magic in the arena, his scar reacted. In the Colosseum he killed three of the five champions. When the bats came, he shut the far gate on Coren's shout, stayed long enough to shoot one down, then fled.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act III &middot; The Library</span>
+          <p class="card-bio">He wasn't seen again while the party worked the Cobbles and broke into the Library. As far as they knew, he might not have made it out of the Colosseum.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act IV &middot; The Knives Return</span>
+          <p class="card-bio">He turned up in the private lounge in <a href="sessions.html#session-15">Session 15</a> and woke Coren from a dream of Callow May. He'd found out that the Baron's teams sent into the Darklands never come back. He confirmed the Baron hadn't paid him, sat in on the plan to bring the Baron down, and asked Lira who the people look up to. In <a href="sessions.html#session-16">Session 16</a> he watched Luxem's funeral from the right of the archway.</p></div>
+        <h5 class="pc-h">Defining moments</h5>
+        <ul class="pc-moments">
+          <li><strong>Three champions and a bat.</strong> In the Colosseum Phil killed three of the five returning champions, then shot one of the giant bats out of the sky. <a href="sessions.html#session-05">Session 5</a></li>
+          <li><strong>The whispering scar.</strong> At the mention of magic, he visibly reacted, and admitted magic had once saved his life, imbuing him after an injury. <a href="sessions.html#session-05">Session 5</a></li>
+          <li><strong>Not the Baron.</strong> Asked straight out whether the Baron was his benefactor, Phil said no. Who it was, he still won't say. <a href="sessions.html#session-15">Session 15</a></li>
+          <li><strong>A convincing drunk.</strong> At Nathan's wake he wore an Allies' Kerchief to look for old friends of the Knives, then played a drunk spreading rumours about the Baron's men. By closing time he was no longer pretending. <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Open threads</h5>
+        <p class="pc-threads"><a href="quests.html#thread-phil">Who Paid Phil</a><a href="quests.html#thread-darklands-teams">The Baron's Lost Teams</a><a href="quests.html#thread-kerchiefs">A New Sign for the Knives</a><a href="quests.html#thread-light-touches">Light Touches the Righteous</a></p>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a><a class="tag" href="world.html#faction-silent-knives">Silent Knives</a><a class="tag" href="world.html#item-allies-kerchiefs">Allies' Kerchiefs</a></div>
       </div>
 
       <div class="card magic card-portrait-top" id="pc-quercucoonie">
@@ -186,11 +293,33 @@
         </div>
         <h4>Quercucoonie</h4>
         <div class="meta">Summoner <span class="sep">·</span> Tenuki</div>
-        <p class="card-bio">On a mission to reforest his dying homeland, and to understand why it's dying. He prays to Orth. He bought a man sold at auction, meaning to free him, and had Kuldosk in the party until Session 13. Ort gave him a book of Orf: the Tenuki protected the Lang Tree from the Great Devastation with a spell and an artefact, a protection now failing.</p>
-        <p class="card-bio">In <a href="sessions.html#session-14">Session 14</a> the book gave him hope, he became a crowbar to open the jammed door, and laid a desert rose on Luxem. In <a href="sessions.html#session-15">Session 15</a> he recognised the conjured pre-Devastation food as what the Tenuki still eat, helped lay out the plan to kill the Baron, and invited Phil into the Drop.</p>
-        <p class="card-bio">In <a href="sessions.html#session-16">Session 16</a> he found the book's last three pages blank, and magical. At the funeral, Kuldosk came back to watch with him. When Nathan's eyes found his in the crowd, Quercucoonie cast Thunderstrike and killed him instantly and painlessly before Lorcend's sword could fall, then looked as surprised as anyone and blew away as a tumbleweed. At the wake he preached that lightning means change and flame rejuvenation, and when Logan came knocking he turned into a bar mat.</p>
-        <p class="card-bio">His summoned eidolon, <strong>Verdant Shade</strong>, a tree-like creature that shares his health pool, rarely strays far, and reforms from roots when it's dismissed by force. Home is the Hodenbaumhaut Forest.</p>
-        <div class="tag-row"><a class="tag" href="world.html#faction-abrams-unrest">Abrams Unrest</a><a class="tag" href="party.html#pc-verdant-shade">Eidolon: Verdant Shade</a><a class="tag" href="npcs.html#npc-ressa">Ressa Vann</a><a class="tag" href="npcs.html#npc-kuldosk">Kuldosk</a><a class="tag" href="npcs.html#npc-ort">Ort</a></div>
+        <dl class="pc-facts">
+          <div><dt>From</dt><dd>The Hodenbaumhaut Forest</dd></div>
+          <div><dt>With the party</dt><dd>Since <a href="sessions.html#session-01">Session 1</a></dd></div>
+          <div><dt>Wants</dt><dd>His forest healed</dd></div>
+          <div class="pc-wide"><dt>Carries</dt><dd>The book of Orf from Ort, a crossbow, a cloak and hair dye for when he needs to use magic, and his deputy badge, worn openly</dd></div>
+        </dl>
+        <p class="card-bio pc-summary">A Tenuki whose forest has stopped regenerating with the seasons. He came to Abrams Rest to find out why, and in a book from <a href="npcs.html#npc-ort">Ort</a> he found the answer: the old magic protecting his home is failing. Cheerful, generous and a little chaotic, he is the only one of them who wears the Baron's badge openly, and in <a href="sessions.html#session-16">Session 16</a> he quietly killed a man in front of the whole city to spare him a worse death.</p>
+        <h5 class="pc-h">The story so far</h5>
+        <div class="pc-act"><span class="pc-act-k">Act I &middot; The Desert Rose</span>
+          <p class="card-bio">Aboard the Desert Rose, his eidolon <a href="party.html#pc-verdant-shade">Verdant Shade</a> obliterated a goblin with one punch. Around the campfire he said he'd come to learn why his homeland was dying, and to restore it. At the goblin camp, after several attempts by the others failed, he was the one who prised the magicite core out of the Setantii.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act II &middot; Abrams Rest</span>
+          <p class="card-bio">He bought a live risen, a crossbow from Yangu, and a cloak and hair dye in case he ever needed to use magic in public. He copied the masked doctor's healing spell after watching it once, and prayed to Orth before the Riad. In <a href="sessions.html#session-09">Session 9</a> he sold the Riad's aquamarine for 55 gold and spent 60 on a man sold at auction. His name was <a href="npcs.html#npc-kuldosk">Kuldosk</a>.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act III &middot; The Library</span>
+          <p class="card-bio">In the Library he found a book saying the Tenuki of old had cast a mass ritual to preserve their land, and that if the spell were known, the blight might be pushed back. In <a href="sessions.html#session-13">Session 13</a> he asked the Professor whether anything would grow in this soil. On the way out, Ort handed him a book of Orf. Kuldosk left the same night.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act IV &middot; The Knives Return</span>
+          <p class="card-bio">The book explained the failing forest: the spell and artefact that had protected the Lang Tree since the Devastation were waning. He laid a desert rose on Luxem, and with Coren laid out how they would kill the Baron. In <a href="sessions.html#session-16">Session 16</a> he found the book's last three pages blank, and magical, and Kuldosk came back to watch the funeral with him.</p></div>
+        <h5 class="pc-h">Defining moments</h5>
+        <ul class="pc-moments">
+          <li><strong>A rousing speech.</strong> After the Colosseum fight he held the crowd with a victory speech just long enough for Lira to revive Hylanku. <a href="sessions.html#session-05">Session 5</a></li>
+          <li><strong>People usually have names.</strong> Told that the man he'd bought was only Auction Item 297, and not a person, he named him Little Freeman and offered to set him free. <a href="sessions.html#session-09">Session 9</a></li>
+          <li><strong>"Ya! Use me, Hylanku!"</strong> Faced with a jammed door, he turned into a crowbar. It opened better than ever. <a href="sessions.html#session-14">Session 14</a></li>
+          <li><strong>Thunderstrike.</strong> When Nathan's eyes found his in the crowd, Quercucoonie killed him instantly and painlessly, before Lorcend's sword could fall, then looked as surprised as everyone else. <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Open threads</h5>
+        <p class="pc-threads"><a href="quests.html#thread-ritual">The Lost Tenuki Ritual</a><a href="quests.html#thread-orf-pages">The Blank Pages</a><a href="quests.html#thread-light-touches">Light Touches the Righteous</a><a href="quests.html#thread-darklands-teams">The Baron's Lost Teams</a></p>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><a class="tag" href="party.html#pc-verdant-shade">Eidolon: Verdant Shade</a><a class="tag" href="npcs.html#npc-kuldosk">Kuldosk</a><a class="tag" href="npcs.html#npc-ort">Ort</a><a class="tag" href="npcs.html#npc-nathan">Nathan Indiana Croft</a><a class="tag" href="lore.html#deity-orf">Orf</a></div>
       </div>
 
       <div class="card card-portrait-top" id="pc-chango">
@@ -199,12 +328,33 @@
         </div>
         <h4>Chango K Caza</h4>
         <div class="meta">Gunslinger <span class="sep">·</span> Venaran</div>
-        <p class="card-bio">A Venaran bounty hunter who boarded the Desert Rose with his prisoner, the archaeologist <a href="npcs.html#npc-nathan">Nathan Indiana Croft</a>, in tow. He loosened Nathan's bindings in exchange for what he knew about stopping the <a href="world.html#item-setantii">Setantii</a>, though whether he meant to let him go entirely, he never said. He carries a pocket watch engraved "T.R.", found on that same train, that no one has been able to place.</p>
-        <p class="card-bio">He wanted the indentured Venaran blacksmith freed, and a way of his own up into the Cobbles. Keeps to himself more than most, but the Colosseum attack rattled him enough to admit he needed a break.</p>
-        <p class="card-bio">In <a href="sessions.html#session-12">Session 12</a> the Professor greeted him by name. In <a href="sessions.html#session-13">Session 13</a> Chango accepted the Professor's deal before anyone else could, then learned why the Professor knew him: he claims to have given Chango sentience, long ago, for his own entertainment. Chango remembered only fragments, and a word he couldn't stop screaming: "Papa." In <a href="sessions.html#session-14">Session 14</a> he shut himself in his room.</p>
-        <p class="card-bio">In <a href="sessions.html#session-16">Session 16</a> Hylanku found an envelope on his pillow. Shaken to his core by the revelations from <em>la biblioteca</em>, Chango had gone away for a while to reconcile his past. "Let's just say hasta luego for now. We'll save adios for later." The others aren't sure he even remembers calling the Professor his father.</p>
-        <div class="tag-row"><span class="tag status-unknown">Away from the party</span><a class="tag" href="quests.html#resolved-chango-letter">His Letter</a><a class="tag" href="world.html#faction-abrams-unrest">Abrams Unrest</a><a class="tag" href="npcs.html#npc-nathan">Nathan Indiana Croft</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a><a class="tag" href="lore.html#lore-marhesh-dar">Marhesh Dar</a></div>
-        <div class="meta" style="margin-top:10px;">First appearance: Session 1 <span class="sep">·</span> Last appearance: Session 14 <span class="sep">·</span> Left a letter: Session 16</div>
+        <dl class="pc-facts">
+          <div><dt>From</dt><dd>The banks of the Nanji River</dd></div>
+          <div><dt>With the party</dt><dd><a href="sessions.html#session-01">Session 1</a> to <a href="sessions.html#session-14">Session 14</a></dd></div>
+          <div><dt>Wants</dt><dd>To reconcile his past</dd></div>
+          <div class="pc-wide"><dt>Carries</dt><dd>His pistols, and a pocket watch engraved "T.R." that nobody can place</dd></div>
+        </dl>
+        <p class="card-bio pc-summary">A Venaran bounty hunter who boarded the Desert Rose with a prisoner, and spent much of his life trying to find out where he came from. Beneath the Library he got his answer: the Professor claims to have given him sentience, long ago, for his own entertainment. Shaken to his core, Chango has gone away for a while. He says it's hasta luego, not adios.</p>
+        <h5 class="pc-h">The story so far</h5>
+        <div class="pc-act"><span class="pc-act-k">Act I &middot; The Desert Rose</span>
+          <p class="card-bio">He boarded the train with his prisoner, <a href="npcs.html#npc-nathan">Nathan Indiana Croft</a>, and shot goblins in the carriage with his pistols. He claimed to be an experienced tracker, and proved it, following the goblins by the rock rabbits they'd half-eaten. At the camp he let Nathan loose in exchange for how to get the magicite out of the <a href="world.html#item-setantii">Setantii</a> safely. Whether he meant to free him for good, he never said.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act II &middot; Abrams Rest</span>
+          <p class="card-bio">Back on the train he found a pocket watch engraved "T.R." that no one recognised. He wanted to free Yangu from his debt to the Baron, though Yangu showed little interest. The bats knocked him down at the Colosseum and Thallion dragged him clear; afterwards he admitted he needed a break. In the Riad he climbed a pillar for a clear shot at the bat.</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act III &middot; The Library</span>
+          <p class="card-bio">He spent a quiet day shopping before the Library, and the climb in took a rope. In the tank chamber he blew a crawling hand apart in Lira's grip. Then the Professor walked in, looked past everyone else, and said, "Hello, Chango. It's so good to see you again."</p></div>
+        <div class="pc-act"><span class="pc-act-k">Act IV &middot; The Knives Return</span>
+          <p class="card-bio">After the Library, Chango shut himself in his room and spoke to no one. In <a href="sessions.html#session-16">Session 16</a> Hylanku found a letter on his pillow: shaken by the revelations from <em>la biblioteca</em>, he had gone away for a while to reconcile his past. The others aren't sure he even remembers calling the Professor his father.</p></div>
+        <h5 class="pc-h">Defining moments</h5>
+        <ul class="pc-moments">
+          <li><strong>One shot.</strong> With Lira unconscious and a festrog about to kill her, Chango fired first. Its head exploded. <a href="sessions.html#session-12">Session 12</a></li>
+          <li><strong>First to say yes.</strong> He accepted the Professor's deal before anyone else, then admitted he didn't even know who the Professor was. <a href="sessions.html#session-13">Session 13</a></li>
+          <li><strong>"Papa."</strong> As fragments of memory came back, a tank, a revolver, his body changing, he said the word again and again, then screamed it. <a href="sessions.html#session-13">Session 13</a></li>
+          <li><strong>"We'll save adios for later."</strong> The last line of the letter he left on his pillow, signed "Infinitely yours". <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Open threads</h5>
+        <p class="pc-threads"><a href="quests.html#thread-watch">The Pocket Watch</a><a href="quests.html#thread-nathan-knowledge">What Did Nathan Know?</a></p>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><span class="tag status-unknown">Away from the party</span><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a><a class="tag" href="npcs.html#npc-nathan">Nathan Indiana Croft</a><a class="tag" href="npcs.html#npc-yangu">Yangu</a><a class="tag" href="lore.html#subject-126">Subject 126</a></div>
       </div>
 
     </div>
@@ -221,9 +371,19 @@
         </div>
         <h4>Thallion</h4>
         <div class="meta">Elk <span class="sep">·</span> Lira's familiar</div>
-        <p class="card-bio">The elk Lira came to Abrams Rest looking for. Found captive beneath the Colosseum, marked for delivery to Professor Godt — the party won him back by fighting under the name Abrams Unrest, and he ran straight to her the moment he was released.</p>
-        <p class="card-bio">Lira can tuck him away with a spell called Pet Cache; he leaps into her hat and vanishes, leaving antlers on the brim until he's called back out. He's carried wounded party members to safety more than once, including through the bat attack's retreat from the Colosseum.</p>
-        <div class="tag-row"><a class="tag" href="party.html#pc-lira">Lira Cervan</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a></div>
+        <dl class="pc-facts">
+          <div><dt>Bound to</dt><dd><a href="party.html#pc-lira">Lira</a></dd></div>
+          <div><dt>With the party</dt><dd>Since <a href="sessions.html#session-05">Session 5</a></dd></div>
+        </dl>
+        <p class="card-bio pc-summary">Lira's elk, and perhaps the last of his kind: when Luddy offered him to the Professor, the Professor could hardly believe it, since animals like him no longer exist. He was caged beneath the Colosseum, marked for delivery, until the party won him back, and he ran straight to Lira. He travels in her hat, which grows antlers while he's inside.</p>
+        <h5 class="pc-h">Moments</h5>
+        <ul class="pc-moments">
+          <li><strong>Out of the Colosseum.</strong> As the bats attacked he carried Chango, then Lira, to safety, and urged Coren to shut the gate. <a href="sessions.html#session-05">Session 5</a></li>
+          <li><strong>A barrel at the bats.</strong> During the escape he threw a barrel to draw them off. <a href="sessions.html#session-06">Session 6</a></li>
+          <li><strong>For Luxem.</strong> He carried Luxem's body to the Church of Abram, and Lira in the funeral procession. <a href="sessions.html#session-14">Session 14</a>, <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><a class="tag" href="party.html#pc-lira">Lira Cervan</a><a class="tag" href="npcs.html#npc-luddy">Luddy</a><a class="tag" href="lore.html#subject-693">Subject 693</a><a class="tag" href="npcs.html#npc-professor-godt">Professor Godt</a></div>
       </div>
 
       <div class="card magic card-portrait-top" id="pc-verdant-shade">
@@ -232,8 +392,19 @@
         </div>
         <h4>Verdant Shade</h4>
         <div class="meta">Eidolon <span class="sep">·</span> Quercucoonie's summon</div>
-        <p class="card-bio">A tree-like creature summoned by Quercucoonie, and the first thing the party ever saw him do — obliterating a goblin with a single punch aboard the Desert Rose in Session 1. Shares his health pool, and vanishes if he's knocked unconscious, only to reform later from a twisting mass of roots.</p>
-        <p class="card-bio">Tore an aquamarine eye from a defeated homunculus in <a href="world.html#loc-riad">the Riad</a>, and threw Quercucoonie bodily up through the library window in Session 10 while he was in smaller animal form. Rarely strays far from him.</p>
+        <dl class="pc-facts">
+          <div><dt>Bound to</dt><dd><a href="party.html#pc-quercucoonie">Quercucoonie</a></dd></div>
+          <div><dt>With the party</dt><dd>Since <a href="sessions.html#session-01">Session 1</a></dd></div>
+        </dl>
+        <p class="card-bio pc-summary">A tree-like eidolon summoned by Quercucoonie, sharing his health pool. If Quercucoonie is knocked out, Verdant Shade vanishes, then reforms from a twisting mass of roots. It was the first thing the party ever saw him do.</p>
+        <h5 class="pc-h">Moments</h5>
+        <ul class="pc-moments">
+          <li><strong>One punch.</strong> Obliterated a goblin aboard the Desert Rose. <a href="sessions.html#session-01">Session 1</a></li>
+          <li><strong>An aquamarine eye.</strong> Tore it from a defeated homunculus in <a href="world.html#loc-riad">the Riad</a>. <a href="sessions.html#session-07">Session 7</a></li>
+          <li><strong>Up the wall.</strong> Threw Quercucoonie, in dog form, up to the Library window. <a href="sessions.html#session-10">Session 10</a></li>
+          <li><strong>A desert rose.</strong> Produced the flower Quercucoonie laid on Luxem. At the wake it signalled to the lounge that Logan had arrived. <a href="sessions.html#session-14">Session 14</a>, <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Ties</h5>
         <div class="tag-row"><a class="tag" href="party.html#pc-quercucoonie">Quercucoonie</a></div>
       </div>
 
@@ -252,10 +423,23 @@
         </div>
         <h4>Luxem</h4>
         <div class="meta">Sorcerer <span class="sep">·</span> Elf</div>
-        <p class="card-bio">Never said why she was travelling to Abrams Rest, and wasn't glad to find another elf already in the party. She unwittingly triggered the Setantii at the goblin camp and was knocked cold, and never fully woke from it, a mystery even the Plague Doctor couldn't explain.</p>
-        <p class="card-bio">Died in her sleep during the Cobbles work; Hylanku learned of it in Session 9. In <a href="sessions.html#session-14">Session 14</a> Lira and Hylanku wrapped her in white linen and Thallion carried her to <a href="world.html#loc-church-of-abram">the Church of Abram</a>, where Quercucoonie placed a desert rose on her.</p>
-        <p class="card-bio">In <a href="sessions.html#session-16">Session 16</a>, at the city's funeral procession, Lira and Hylanku laid her on the water, and Lira bade her farewell in Common, then in Elvish: "Rest peacefully and hopefully see you in another world." The current carried her down the causeway into the mist of the waterfall, and into the arms of Abram.</p>
-        <div class="tag-row"><span class="tag status-dead">Deceased</span><a class="tag" href="npcs.html#npc-plague-doctor">Plague Doctor</a></div>
+        <dl class="pc-facts">
+          <div><dt>With the party</dt><dd>From <a href="sessions.html#session-01">Session 1</a></dd></div>
+          <div><dt>Died</dt><dd>In her sleep, while the party worked the Cobbles</dd></div>
+          <div><dt>Laid to rest</dt><dd><a href="sessions.html#session-16">Session 16</a></dd></div>
+        </dl>
+        <p class="card-bio pc-summary">A sorcerer who never said why she was travelling to Abrams Rest, and wasn't glad to find another elf in the party. She was knocked cold when the Setantii woke at the goblin camp, and never fully woke again. The Plague Doctor could find nothing wrong with her. Why she died is still a mystery.</p>
+        <h5 class="pc-h">Moments</h5>
+        <ul class="pc-moments">
+          <li><strong>On the train.</strong> Fought off the goblins with her magic, and only grudgingly let Lira treat her wounds with mud. <a href="sessions.html#session-01">Session 1</a></li>
+          <li><strong>Watched over.</strong> As she lay unconscious at the Dancing Cat, Nathan struck at a bat that reached her window. <a href="sessions.html#session-06">Session 6</a></li>
+          <li><strong>Farewell.</strong> Hylanku prayed over her and kept her bottle of Iron Wine. Lira and Hylanku wrapped her in white linen, and Quercucoonie laid a desert rose on her. <a href="sessions.html#session-09">Session 9</a>, <a href="sessions.html#session-14">Session 14</a></li>
+          <li><strong>Into the arms of Abram.</strong> Laid on the water at the city's funeral and carried over the falls into the Drop. <a href="sessions.html#session-16">Session 16</a></li>
+        </ul>
+        <h5 class="pc-h">Open threads</h5>
+        <p class="pc-threads"><a href="quests.html#thread-luxem">Why Luxem Died</a></p>
+        <h5 class="pc-h">Ties</h5>
+        <div class="tag-row"><span class="tag status-dead">Deceased</span><a class="tag" href="npcs.html#npc-plague-doctor">Plague Doctor</a><a class="tag" href="world.html#loc-church-of-abram">Church of Abram</a></div>
       </div>
 
     </div>
