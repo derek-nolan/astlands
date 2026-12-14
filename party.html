@@ -8,6 +8,62 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.pf-cast { display: none; }
+.pf-on .pf-cast { display: block; width: min(1200px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); margin: 10px 0 34px; }
+.pf-on .session-jump, .pf-on .pf-hide { display: none; }
+.pf-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.pf-row-2 { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 34px; margin-top: 22px; }
+.pf-group { display: flex; flex-direction: column; gap: 8px; }
+.pf-group-k { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--bone-dim); }
+.pf-group-tiles { display: flex; align-items: flex-start; gap: 12px; }
+.pf-group-tiles .pf-tile { width: 112px; }
+.pf-tile { position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pf-ph { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #0d0b08; border: 1px solid rgba(207,154,76,.25); transition: border-color .25s, box-shadow .25s, transform .3s ease; }
+.pf-ph img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.85); transition: filter .3s, transform .6s ease; }
+.pf-ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,11,8,.85) 0%, rgba(13,11,8,0) 45%); }
+.pf-nm { position: absolute; left: 10px; right: 8px; bottom: 9px; z-index: 1; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.05; color: var(--bone); text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.pf-group-tiles .pf-nm { font-size: .9rem; left: 8px; bottom: 7px; }
+.pf-cls { display: block; margin-top: 7px; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); transition: color .2s; }
+.pf-badge { position: absolute; top: 0; right: 0; z-index: 1; font-family: var(--font-mono); font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; color: var(--bone); background: rgba(13,11,8,.8); padding: 3px 7px; }
+.pf-tile.is-gone .pf-ph img { filter: grayscale(1) brightness(.7); }
+.pf-tile:hover .pf-ph { border-color: var(--brass); transform: translateY(-3px); }
+.pf-tile:hover .pf-ph img { filter: none; transform: scale(1.04); }
+.pf-tile.is-gone:hover .pf-ph img { filter: grayscale(.6) brightness(.85); }
+.pf-tile.is-on .pf-ph { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust), 0 12px 26px rgba(0,0,0,.5); transform: translateY(-3px); }
+.pf-tile.is-on .pf-ph img { filter: none; }
+.pf-tile.is-on.is-gone .pf-ph img { filter: grayscale(.5); }
+.pf-tile.is-on .pf-cls { color: var(--brass); }
+.pf-tile:focus-visible { outline: 2px solid var(--magicite); outline-offset: 4px; }
+.pf-stage { display: none; }
+.pf-on .pf-stage { display: block; }
+.pf-on .pf-stage > .card { display: none; }
+.pf-on .pf-stage > .card.is-on { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 40px; align-items: start; padding: 34px 38px 30px; animation: pf-in .4s ease; }
+@keyframes pf-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pf-on .pf-stage > .card.is-on > * { grid-column: 2; }
+.pf-on .pf-stage > .card.is-on > .card-portrait-wrap { grid-column: 1; grid-row: 1 / span 20; margin: 0; position: sticky; top: 24px; }
+.pf-on .pf-stage > .card.is-on .card-portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.pf-on .pf-stage > .card.is-on > h4 { font-size: 2.3rem; line-height: 1.05; text-align: left; margin: 0 0 6px; }
+.pf-on .pf-stage > .card.is-on > .meta { text-align: left; margin-bottom: 18px; }
+.pf-on .pf-stage > .card.is-on .card-bio { font-size: 1.05rem; line-height: 1.75; }
+.pf-on .pf-stage > .card.is-on .tag-row { margin-top: 10px; }
+@media (max-width: 900px) {
+  .pf-on .pf-cast { width: auto; left: auto; transform: none; }
+  .pf-row { display: flex; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 0 -18px; padding: 6px 18px 8px; scrollbar-width: none; }
+  .pf-row::-webkit-scrollbar { display: none; }
+  .pf-row .pf-tile { flex: 0 0 34%; scroll-snap-align: start; scroll-margin-left: 18px; }
+  .pf-row-2 { gap: 14px 22px; margin-top: 16px; }
+  .pf-group-tiles .pf-tile { width: 92px; }
+  .pf-nm { font-size: .98rem; }
+  .pf-on .pf-stage > .card.is-on { display: block; padding: 22px 18px; }
+  .pf-on .pf-stage > .card.is-on > .card-portrait-wrap { position: static; width: 50%; max-width: 210px; margin: 0 auto 16px; }
+  .pf-on .pf-stage > .card.is-on > h4 { font-size: 1.8rem; text-align: center; }
+  .pf-on .pf-stage > .card.is-on > .meta { text-align: center; }
+  .pf-on .pf-stage > .card.is-on .card-bio { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pf-ph, .pf-ph img { transition: none; } .pf-on .pf-stage > .card.is-on { animation: none; } }
+@media print { .pf-cast { display: none !important; } .pf-on .pf-stage > .card { display: block !important; } }
+</style>
 </head>
 <body id="page-top">
 
@@ -216,6 +272,60 @@
 
 <a href="#page-top" class="back-to-top" aria-label="Back to top">&#8593; TOP</a>
 
+<script>
+(function () {
+  var main = document.getElementById('section-main-party'); if (!main) return;
+  function byId(ids) { return ids.map(function (i) { return document.getElementById(i); }).filter(Boolean); }
+  var mainCards = [].slice.call(main.querySelectorAll('.card[id^="pc-"]'));
+  var groups = [
+    { k: '', cards: mainCards.filter(function (c) { return !c.querySelector('.status-dead'); }).concat(byId(['pc-chango'])) },
+    { k: 'Companions', cards: byId(['pc-thallion', 'pc-verdant-shade']) },
+    { k: 'In memory', cards: mainCards.filter(function (c) { return c.querySelector('.status-dead'); }) }
+  ];
+  var all = [];
+  var cast = document.createElement('div'); cast.className = 'pf-cast'; cast.setAttribute('role', 'group'); cast.setAttribute('aria-label', 'The cast');
+  var stage = document.createElement('div'); stage.className = 'pf-stage';
+  function tile(c, small) {
+    var img = c.querySelector('.card-portrait'), name = c.querySelector('h4').textContent, meta = c.querySelector('.meta').textContent.replace(/\s*·\s*/g, ' · ').trim();
+    var dead = !!c.querySelector('.status-dead'), away = !!c.querySelector('.status-unknown');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pf-tile' + (dead ? ' is-gone' : ''); b.setAttribute('aria-controls', c.id);
+    b.innerHTML = '<span class="pf-ph">' + (img ? '<img src="' + img.getAttribute('src') + '" alt="">' : '') + (dead && !small ? '<span class="pf-badge">In memory</span>' : '') + (away ? '<span class="pf-badge">Away</span>' : '') + '<span class="pf-nm">' + name + '</span></span><span class="pf-cls">' + (small ? meta.split(' · ')[0] : meta) + '</span>';
+    b.addEventListener('click', function () { show(c, true); });
+    c._tile = b; all.push(c); stage.appendChild(c);
+    return b;
+  }
+  var row = document.createElement('div'); row.className = 'pf-row';
+  groups[0].cards.forEach(function (c) { row.appendChild(tile(c)); });
+  var row2 = document.createElement('div'); row2.className = 'pf-row-2';
+  groups.slice(1).forEach(function (g) {
+    if (!g.cards.length) return;
+    var gr = document.createElement('div'); gr.className = 'pf-group';
+    gr.innerHTML = '<span class="pf-group-k">' + g.k + '</span><div class="pf-group-tiles"></div>';
+    g.cards.forEach(function (c) { gr.lastChild.appendChild(tile(c, true)); });
+    row2.appendChild(gr);
+  });
+  cast.appendChild(row); cast.appendChild(row2);
+  main.parentNode.insertBefore(cast, main);
+  main.parentNode.insertBefore(stage, main);
+  // hide the now-empty sections and their dividers (Karl's stays)
+  [main, document.getElementById('section-familiars'), document.getElementById('section-roster')].forEach(function (el) {
+    if (!el) return; el.classList.add('pf-hide');
+    var nx = el.nextElementSibling; if (el.id === 'section-familiars' && nx) nx.classList.add('pf-hide');
+    var pv = el.previousElementSibling; if (el.id === 'section-roster' && pv && pv.classList.contains('divider')) pv.classList.add('pf-hide');
+  });
+  document.body.classList.add('pf-on');
+  function show(c, user) {
+    all.forEach(function (x) { var on = x === c; x.classList.toggle('is-on', on); x._tile.classList.toggle('is-on', on); x._tile.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (user) { history.replaceState(null, '', '#' + c.id); var r = stage.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function route() {
+    var t = location.hash && document.getElementById(location.hash.slice(1)), c = t && t.closest && t.closest('.card');
+    if (c && all.indexOf(c) > -1) { show(c); cast.scrollIntoView({ block: 'start' }); return true; } return false;
+  }
+  addEventListener('hashchange', route);
+  if (!route()) show(all[0]);
+})();
+</script>
 <script src="search-data.js"></script>
 <script src="search.js"></script>
 

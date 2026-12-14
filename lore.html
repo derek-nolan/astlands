@@ -8,6 +8,48 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.cf-drawer { display: none; }
+.cf-on .cf-drawer { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; padding: 0 4px; }
+.cf-on details.journal-toggle > summary { display: none; }
+.cf-on details.journal-toggle:not([open]) { display: none; }
+.cf-folder { position: relative; display: block; padding: 0; margin: 14px 0 0; border: 0; background: none; cursor: pointer; text-align: left; color: inherit; font: inherit; transition: transform .25s ease; }
+.cf-folder::before { content: ''; position: absolute; left: 10px; top: -13px; width: 46%; height: 16px; background: #b8935a; border-radius: 4px 4px 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.cf-face { position: relative; display: block; min-height: 108px; padding: 14px 12px 12px; background: linear-gradient(160deg, #caa66b 0%, #b8935a 55%, #a9834c 100%); border-radius: 0 4px 4px 4px; box-shadow: 0 6px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.2); color: #2a1f13; }
+.cf-tabno { position: absolute; left: 16px; top: -12px; font-family: var(--font-type); font-size: .72rem; color: #3a2b18; z-index: 1; }
+.cf-label { display: block; background: #efe5cf; border: 1px solid rgba(60,40,20,.25); padding: 6px 8px; font-family: var(--font-type); font-size: .82rem; line-height: 1.25; color: #2a2219; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.cf-label b { display: block; font-weight: 400; font-size: .64rem; letter-spacing: .14em; color: #7a6a52; margin-bottom: 3px; }
+.cf-label i { font-style: normal; display: block; min-height: 1.25em; }
+.cf-mini { position: absolute; right: 8px; bottom: 8px; font-family: var(--font-mono); font-size: .52rem; letter-spacing: .14em; color: #8f2a1d; border: 1.5px solid #8f2a1d; padding: 1px 4px; transform: rotate(-6deg); opacity: .75; }
+.cf-folder:hover { transform: translateY(-4px); }
+.cf-folder.is-on { transform: translateY(-10px); }
+.cf-folder.is-on .cf-face { background: linear-gradient(160deg, #d9b97e 0%, #c8a266 60%, #b8935a 100%); box-shadow: 0 12px 26px rgba(0,0,0,.55), 0 0 0 2px var(--rust); }
+.cf-folder:focus-visible { outline: 2px solid var(--magicite); outline-offset: 4px; }
+.cf-on .journal { margin: 22px 0 10px; padding: 46px 54px 40px; background:
+  radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.35), transparent 55%),
+  radial-gradient(ellipse at 100% 100%, rgba(120,90,50,.28), transparent 60%),
+  repeating-linear-gradient(0deg, transparent 0 31px, rgba(90,70,40,.08) 31px 32px), #e8dcc2;
+  border: 0; color: #2a2219; box-shadow: 0 22px 50px rgba(0,0,0,.6), inset 0 0 60px rgba(110,80,40,.25); transform: rotate(-.3deg); animation: cf-slide .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes cf-slide { from { opacity: 0; transform: translateY(-14px) rotate(-.3deg); } to { opacity: 1; transform: rotate(-.3deg); } }
+.cf-on .journal::after { content: attr(data-stamp); top: 34px; right: 40px; font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; letter-spacing: .22em; color: #9b2a1c; border: 3px double #9b2a1c; padding: 6px 12px; transform: rotate(-9deg); opacity: .78; mix-blend-mode: multiply; }
+.cf-on .journal::before { content: ''; position: absolute; top: -12px; left: 46px; width: 18px; height: 58px; border: 3px solid #8d8a83; border-radius: 9px; border-bottom-color: transparent; box-shadow: 1px 1px 0 rgba(0,0,0,.25); }
+.cf-on .journal h4 { font-family: var(--font-type); color: #2a2219; font-size: 1.35rem; letter-spacing: .04em; margin: 0 0 4px; padding-right: 180px; }
+.cf-head-sub { font-family: var(--font-type); font-size: .84rem; color: #6d5d45; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1.5px solid rgba(42,34,25,.35); }
+.cf-on .journal .entry { font-family: var(--font-type); color: #2b241b; font-size: 1rem; line-height: 1.8; margin: 0 0 18px; }
+.cf-on .journal .entry .day { color: #8f2a1d; font-size: .86rem; letter-spacing: .04em; margin-bottom: 2px; }
+.cf-on .journal a { color: #8f2a1d; }
+@media (max-width: 760px) {
+  .cf-on .cf-drawer { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; }
+  .cf-on .journal { padding: 40px 20px 26px; transform: none; animation: none; }
+  .cf-on .journal::after { top: 16px; right: 14px; font-size: .62rem; padding: 4px 7px; border-width: 2px; }
+  .cf-on .journal h4 { padding-right: 0; margin-top: 30px; font-size: 1.15rem; }
+  .cf-on .journal::before { left: 24px; }
+  .cf-on .journal .entry { font-size: .95rem; }
+  .cf-label { font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cf-folder { transition: none; } .cf-on .journal { animation: none; } }
+@media print { .cf-drawer { display: none !important; } .cf-on details.journal-toggle { display: block !important; } }
+</style>
 </head>
 <body id="page-top">
 
@@ -242,6 +284,31 @@
 
 <a href="#page-top" class="back-to-top" aria-label="Back to top">&#8593; TOP</a>
 
+<script>
+(function () {
+  var sec = document.getElementById('section-journals'); if (!sec) return;
+  var files = [].slice.call(sec.querySelectorAll('details.journal-toggle')); if (!files.length) return;
+  var drawer = document.createElement('div'); drawer.className = 'cf-drawer'; drawer.setAttribute('role', 'group'); drawer.setAttribute('aria-label', 'Subject files');
+  files.forEach(function (d) {
+    var num = d.id.replace('subject-', ''), sum = d.querySelector('summary').textContent, name = (sum.split('—')[1] || '').trim();
+    var entries = d.querySelectorAll('.entry'), last = entries[entries.length - 1], lastDay = last ? last.querySelector('.day').textContent : '';
+    var j = d.querySelector('.journal'); j.setAttribute('data-stamp', 'SUBJECT ' + num);
+    var h = j.querySelector('h4'); h.insertAdjacentHTML('afterend', '<p class="cf-head-sub">' + entries.length + ' entries &middot; last: ' + lastDay.replace(/</g, '&lt;') + '</p>');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cf-folder'; b.setAttribute('aria-controls', d.id);
+    b.innerHTML = '<span class="cf-tabno">No. ' + num + '</span><span class="cf-face"><span class="cf-label"><b>SUBJECT ' + num + '</b><i>' + (name || '—') + '</i></span><span class="cf-mini">' + entries.length + ' ENTRIES</span></span>';
+    b.addEventListener('click', function () { show(d, true); history.replaceState(null, '', '#' + d.id); });
+    drawer.appendChild(b); d._btn = b;
+  });
+  files[0].parentNode.insertBefore(drawer, files[0]);
+  document.body.classList.add('cf-on');
+  function show(d, user) {
+    files.forEach(function (x) { x.open = x === d; x._btn.classList.toggle('is-on', x === d); x._btn.setAttribute('aria-pressed', x === d ? 'true' : 'false'); });
+  }
+  function route() { var t = location.hash && document.getElementById(location.hash.slice(1)); var d = t && t.closest && t.closest('details.journal-toggle'); if (d && files.indexOf(d) > -1) { show(d); drawer.scrollIntoView({ block: 'start' }); return true; } return false; }
+  addEventListener('hashchange', route);
+  if (!route()) show(files.filter(function (x) { return x.open; })[0] || files[0]);
+})();
+</script>
 <script src="search-data.js"></script>
 <script src="search.js"></script>
 
