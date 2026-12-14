@@ -58,27 +58,31 @@ a.wm-chip { text-decoration: none; }
 }
 </style>
 <style>
-.lf { display: none; }
-.lf-on .lf { display: block; margin: 0 0 22px; padding: 16px 18px 12px; background: var(--leather); border: 1px solid rgba(207,154,76,.22); }
-.lf-search input { width: 100%; font-family: var(--font-body); font-size: 1rem; color: var(--bone); background: rgba(0,0,0,.28); border: 1px solid rgba(207,154,76,.3); padding: 9px 12px; outline: none; }
-.lf-search input::placeholder { color: var(--bone-dim); opacity: .7; }
-.lf-search input:focus { border-color: var(--brass); }
-.lf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.lf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.lf-chip { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; color: var(--brass); background: transparent; border: 1px solid rgba(207,154,76,.35); padding: 7px 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
-.lf-chip:hover { border-color: var(--brass); color: var(--bone); }
-.lf-chip.is-on { background: var(--rust); border-color: var(--rust); color: var(--bone); }
-.lf-chip.is-empty { opacity: .4; }
-.lf-n { margin-left: 8px; opacity: .65; }
-.lf-status { display: flex; gap: 14px; align-items: center; margin-top: 10px; min-height: 18px; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); }
-.lf-clear { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--rust); background: none; border: 0; padding: 0; cursor: pointer; }
-.lf-clear:hover { color: var(--brass); }
-.lf-empty { font-style: italic; color: var(--bone-dim); margin: 6px 0 18px; }
-.lf-region { display: inline-block; margin-left: 10px; font-family: var(--font-mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); vertical-align: middle; border: 1px solid rgba(207,154,76,.22); padding: 2px 6px; }
-#section-locations .item[hidden] { display: none !important; }
-.lf-r .lf-region { display: none; }
-@media (max-width: 620px) { .lf-on .lf { padding: 14px 14px 10px; } .lf-chip { padding: 6px 10px; } .lf-region { display: none; } }
-@media print { .lf { display: none !important; } #section-locations .item[hidden] { display: block !important; } }
+.wf { display: none; }
+.wf-on .wf { display: block; margin: 6px 0 34px; padding: 16px 18px 12px; background: var(--leather); border: 1px solid rgba(207,154,76,.22); }
+.wf-k { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); margin: 0 0 10px; }
+.wf-search input { width: 100%; font-family: var(--font-body); font-size: 1rem; color: var(--bone); background: rgba(0,0,0,.28); border: 1px solid rgba(207,154,76,.3); padding: 9px 12px; outline: none; }
+.wf-search input::placeholder { color: var(--bone-dim); opacity: .7; }
+.wf-search input:focus { border-color: var(--brass); }
+.wf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.wf-chips.wf-sub { margin-top: 8px; padding-left: 14px; border-left: 2px solid rgba(193,85,42,.5); }
+.wf-chips.wf-sub[hidden] { display: none; }
+.wf-chip { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; color: var(--brass); background: transparent; border: 1px solid rgba(207,154,76,.35); padding: 7px 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.wf-sub .wf-chip { font-size: .64rem; padding: 5px 10px; }
+.wf-chip:hover { border-color: var(--brass); color: var(--bone); }
+.wf-chip.is-on { background: var(--rust); border-color: var(--rust); color: var(--bone); }
+.wf-chip.is-empty { opacity: .4; }
+.wf-n { margin-left: 8px; opacity: .65; }
+.wf-status { display: flex; gap: 14px; align-items: center; margin-top: 10px; min-height: 18px; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); }
+.wf-clear { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--rust); background: none; border: 0; padding: 0; cursor: pointer; }
+.wf-clear:hover { color: var(--brass); }
+.wf-none { font-style: italic; color: var(--bone-dim); margin: 0 0 30px; }
+.wf-region { display: inline-block; margin-left: 10px; font-family: var(--font-mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); vertical-align: middle; border: 1px solid rgba(207,154,76,.22); padding: 2px 6px; }
+.wf-filtered .wf-region { display: none; }
+.wf-on .wf-target .item[hidden], .wf-on section.wf-target[hidden], .wf-on .divider[hidden] { display: none !important; }
+@media (max-width: 620px) { .wf-on .wf { padding: 14px 14px 10px; } .wf-chip { padding: 6px 10px; } .wf-region { display: none; } }
+@media print { .wf { display: none !important; } .wf-target .item[hidden], section.wf-target[hidden] { display: block !important; } }
 </style>
 </head>
 <body id="page-top">
@@ -155,14 +159,17 @@ a.wm-chip { text-decoration: none; }
   </section>
 
   <!-- LOCATIONS -->
+  <section class="wf" id="world-filter" aria-label="Search the World page">
+    <p class="wf-k">Search the world</p>
+    <label class="wf-search"><span class="wf-sr">Search places, factions, races, creatures and items</span><input type="search" placeholder="Places, factions, races, creatures, items&hellip;" autocomplete="off"></label>
+    <div class="wf-chips wf-main" role="group" aria-label="Section"><button type="button" class="wf-chip is-on" data-sec="" aria-pressed="true">All<span class="wf-n"></span></button><button type="button" class="wf-chip" data-sec="loc">Places<span class="wf-n"></span></button><button type="button" class="wf-chip" data-sec="faction">Factions<span class="wf-n"></span></button><button type="button" class="wf-chip" data-sec="race">Races<span class="wf-n"></span></button><button type="button" class="wf-chip" data-sec="fauna">Fauna<span class="wf-n"></span></button><button type="button" class="wf-chip" data-sec="item">Items<span class="wf-n"></span></button></div>
+    <div class="wf-chips wf-sub" role="group" aria-label="Region" hidden><button type="button" class="wf-chip is-on" data-region="" aria-pressed="true">All places<span class="wf-n"></span></button><button type="button" class="wf-chip" data-region="city">Abrams Rest<span class="wf-n"></span></button><button type="button" class="wf-chip" data-region="west">The Blighted West<span class="wf-n"></span></button><button type="button" class="wf-chip" data-region="below">Below<span class="wf-n"></span></button><button type="button" class="wf-chip" data-region="elsewhere">Elsewhere<span class="wf-n"></span></button></div>
+    <div class="wf-status" aria-live="polite"><span class="wf-count"></span><button type="button" class="wf-clear" hidden>Clear filters</button></div>
+  </section>
+  <p class="wf-none" id="wf-none" hidden>Nothing on this page matches.</p>
+
   <section class="block" id="section-locations">
     <h2 class="section-title">Locations</h2>
-    <div class="lf" id="loc-filter" role="search" aria-label="Filter places">
-      <label class="lf-search"><span class="lf-sr">Filter places</span><input type="search" placeholder="Filter places by name or word&hellip;" autocomplete="off"></label>
-      <div class="lf-chips"><button type="button" class="lf-chip is-on" data-region="" aria-pressed="true">All places<span class="lf-n"></span></button><button type="button" class="lf-chip" data-region="city">Abrams Rest<span class="lf-n"></span></button><button type="button" class="lf-chip" data-region="west">The Blighted West<span class="lf-n"></span></button><button type="button" class="lf-chip" data-region="below">Below<span class="lf-n"></span></button><button type="button" class="lf-chip" data-region="elsewhere">Elsewhere<span class="lf-n"></span></button></div>
-      <div class="lf-status" aria-live="polite"><span class="lf-count"></span><button type="button" class="lf-clear" hidden>Clear filters</button></div>
-    </div>
-    <p class="lf-empty" hidden>No places match.</p>
 
     <div class="entry-list">
       <div class="item" id="loc-abrams-rest" data-region="city"><h4>Abrams Rest</h4><p>Sometimes called simply "The Rest." The only source of clean water in the Blighted West, and the reason its citizens keep coming — hoping for work and safety from the wasteland outside. Many accepted indentured servitude in return for the promise of safety there; since the bat attack, that promise has started to look hollow.</p></div>
@@ -335,33 +342,48 @@ a.wm-chip { text-decoration: none; }
 </script>
 <script>
 (function () {
-  var sec = document.getElementById('section-locations'); if (!sec) return;
-  var list = sec.querySelector('.entry-list'), bar = document.getElementById('loc-filter'); if (!list || !bar) return;
-  var items = [].slice.call(list.querySelectorAll('.item[data-region]'));
-  var NAMES = {}; [].forEach.call(bar.querySelectorAll('.lf-chip[data-region]'), function (c) { NAMES[c.getAttribute('data-region')] = c.firstChild.textContent; });
-  items.forEach(function (it) {
-    it._text = it.textContent.toLowerCase().replace(/\s+/g, ' ');
-    var h = it.querySelector('h4'); var r = it.getAttribute('data-region');
-    if (h && NAMES[r]) h.insertAdjacentHTML('beforeend', '<span class="lf-region">' + NAMES[r] + '</span>');
+  var bar = document.getElementById('world-filter'); if (!bar) return;
+  var SECS = [['loc', 'section-locations'], ['faction', 'section-factions'], ['race', 'section-races'], ['fauna', 'section-fauna'], ['item', 'section-items']];
+  var secs = [], items = [];
+  SECS.forEach(function (p) {
+    var el = document.getElementById(p[1]); if (!el) return;
+    el.classList.add('wf-target');
+    var s = { key: p[0], el: el, items: [].slice.call(el.querySelectorAll('.entry-list > .item')) };
+    s.items.forEach(function (it) { it._sec = p[0]; it._text = it.textContent.toLowerCase().replace(/\s+/g, ' '); items.push(it); });
+    secs.push(s);
   });
-  document.body.classList.add('lf-on');
-  var input = bar.querySelector('input'), chips = [].slice.call(bar.querySelectorAll('.lf-chip')), count = bar.querySelector('.lf-count'), clear = bar.querySelector('.lf-clear'), empty = sec.querySelector('.lf-empty');
-  var st = { r: '', q: '' };
-  function match(it, r, q) { return (!r || it.getAttribute('data-region') === r) && (!q || q.split(/\s+/).every(function (w) { return it._text.indexOf(w) > -1; })); }
+  var divider = document.querySelector('#section-locations + .divider, #section-locations ~ .divider');
+  var regNames = {}; [].forEach.call(bar.querySelectorAll('[data-region]'), function (c) { if (c.getAttribute('data-region')) regNames[c.getAttribute('data-region')] = c.firstChild.textContent; });
+  items.forEach(function (it) { var r = it.getAttribute('data-region'), h = it.querySelector('h4'); if (r && h && regNames[r]) h.insertAdjacentHTML('beforeend', '<span class="wf-region">' + regNames[r] + '</span>'); });
+  document.body.classList.add('wf-on');
+  var input = bar.querySelector('input'), secChips = [].slice.call(bar.querySelectorAll('.wf-main .wf-chip')), regChips = [].slice.call(bar.querySelectorAll('.wf-sub .wf-chip'));
+  var sub = bar.querySelector('.wf-sub'), count = bar.querySelector('.wf-count'), clear = bar.querySelector('.wf-clear'), none = document.getElementById('wf-none');
+  var st = { s: '', r: '', q: '' };
+  function words(it, q) { return !q || q.split(/\s+/).every(function (w) { return it._text.indexOf(w) > -1; }); }
+  function ok(it, s, r, q) { return (!s || it._sec === s) && (!r || it.getAttribute('data-region') === r) && words(it, q); }
   function apply() {
-    var n = 0; items.forEach(function (it) { var ok = match(it, st.r, st.q); it.hidden = !ok; if (ok) n++; });
-    document.body.classList.toggle('lf-r', !!st.r);
-    var f = st.r || st.q; count.textContent = f ? 'Showing ' + n + ' of ' + items.length + ' places' : items.length + ' places'; clear.hidden = !f; empty.hidden = n > 0;
-    chips.forEach(function (c) { var r = c.getAttribute('data-region'), k = items.filter(function (it) { return match(it, r, st.q); }).length; c.querySelector('.lf-n').textContent = k; c.classList.toggle('is-empty', !k && !c.classList.contains('is-on')); });
+    var shown = 0;
+    secs.forEach(function (s) { var n = 0; s.items.forEach(function (it) { var v = ok(it, st.s, st.r, st.q); it.hidden = !v; if (v) n++; }); s.el.hidden = n === 0; shown += n; });
+    var f = !!(st.s || st.r || st.q);
+    if (divider) divider.hidden = f;
+    document.body.classList.toggle('wf-filtered', !!st.r);
+    sub.hidden = st.s !== 'loc';
+    none.hidden = shown > 0;
+    count.textContent = f ? 'Showing ' + shown + ' of ' + items.length + ' entries' : items.length + ' entries';
+    clear.hidden = !f;
+    secChips.forEach(function (c) { var s = c.getAttribute('data-sec'), k = items.filter(function (it) { return ok(it, s, '', st.q); }).length; c.querySelector('.wf-n').textContent = k; c.classList.toggle('is-empty', !k && !c.classList.contains('is-on')); });
+    regChips.forEach(function (c) { var r = c.getAttribute('data-region'), k = items.filter(function (it) { return ok(it, 'loc', r, st.q); }).length; c.querySelector('.wf-n').textContent = k; c.classList.toggle('is-empty', !k && !c.classList.contains('is-on')); });
   }
-  chips.forEach(function (c) { c.addEventListener('click', function () { st.r = c.getAttribute('data-region'); chips.forEach(function (x) { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }); apply(); }); });
+  function press(list, el) { list.forEach(function (x) { x.classList.toggle('is-on', x === el); x.setAttribute('aria-pressed', x === el ? 'true' : 'false'); }); }
+  secChips.forEach(function (c) { c.addEventListener('click', function () { st.s = c.getAttribute('data-sec'); st.r = ''; press(secChips, c); press(regChips, regChips[0]); apply(); }); });
+  regChips.forEach(function (c) { c.addEventListener('click', function () { st.r = c.getAttribute('data-region'); press(regChips, c); apply(); }); });
   var t; input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { st.q = input.value.trim().toLowerCase(); apply(); }, 120); });
-  function reset() { input.value = ''; st = { r: '', q: '' }; chips.forEach(function (x, i) { x.classList.toggle('is-on', i === 0); x.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); }); apply(); }
+  function reset() { input.value = ''; st = { s: '', r: '', q: '' }; press(secChips, secChips[0]); press(regChips, regChips[0]); apply(); }
   clear.addEventListener('click', reset);
-  // a link to a hidden place (from the map card, another page, or search) clears the filter first
-  function reveal() { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.hidden && items.indexOf(el) > -1) { reset(); el.scrollIntoView(); } }
-  addEventListener('hashchange', reveal);
-  document.addEventListener('click', function (e) { var a = e.target.closest('a[href*="#loc-"]'); if (!a) return; var id = a.getAttribute('href').split('#')[1], el = document.getElementById(id); if (el && el.hidden) reset(); });
+  // links to an entry the filter is hiding (map card, other pages, site search) clear the filter first
+  function hiddenTarget(id) { var el = id && document.getElementById(id); return el && (el.hidden || (el.closest('section') || {}).hidden) ? el : null; }
+  addEventListener('hashchange', function () { var el = hiddenTarget(location.hash.slice(1)); if (el) { reset(); el.scrollIntoView(); } });
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href*="#"]'); if (!a) return; var h = a.getAttribute('href'); if (h.indexOf('world.html#') !== 0 && h.charAt(0) !== '#') return; if (hiddenTarget(h.split('#')[1])) reset(); });
   apply();
 })();
 </script>
