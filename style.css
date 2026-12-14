@@ -275,87 +275,6 @@ nav.main-nav a.active { color: var(--rust); background: rgba(193,85,42,0.08); }
    Tales of the Astlands
    --------------------------------------------------------- */
 
-.tale-card {
-  margin-bottom: 44px;
-  background: var(--leather);
-  border: 1px solid rgba(207,154,76,0.2);
-  padding: 28px;
-}
-.tale-top {
-  display: flex;
-  gap: 32px;
-}
-.tale-card.reverse .tale-top { flex-direction: row-reverse; }
-.tale-cover { flex: 0 0 260px; }
-.tale-cover img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 2px solid var(--brass);
-  box-shadow: 0 10px 26px rgba(0,0,0,0.5);
-}
-.tale-header { flex: 1; min-width: 0; }
-.tale-header > .source-tag { display: block; width: fit-content; margin-bottom: 10px; }
-.tale-header h3 {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  color: var(--bone);
-  margin: 0 0 6px;
-  letter-spacing: 0.01em;
-}
-.tale-subtitle {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--rust);
-  margin-bottom: 14px;
-}
-.tale-blurb {
-  color: var(--bone-dim);
-  margin-bottom: 0;
-}
-.tale-card > details.flashback { margin: 26px 0 0; }
-.tale-story-inner p { margin: 0 0 1.1em; }
-.tale-story-inner p:last-child { margin-bottom: 0; }
-.tale-scene-break {
-  text-align: center;
-  color: var(--brass);
-  letter-spacing: 0.5em;
-  margin: 1.6em 0;
-  opacity: 0.7;
-}
-.tale-figure {
-  float: left;
-  width: min(42%, 340px);
-  margin: 4px 22px 12px 0;
-}
-.tale-figure.right { float: right; width: min(42%, 340px); margin: 4px 0 12px 22px; }
-.tale-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid rgba(207,154,76,0.25);
-  box-shadow: 0 10px 24px rgba(0,0,0,0.45);
-}
-.tale-figure-full {
-  clear: both;
-  margin: 26px -26px;
-}
-.tale-figure-full img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-top: 1px solid rgba(207,154,76,0.25);
-  border-bottom: 1px solid rgba(207,154,76,0.25);
-}
-@media (max-width: 720px) {
-  .tale-top, .tale-card.reverse .tale-top { flex-direction: column; }
-  .tale-cover { flex: none; max-width: 320px; }
-  .tale-figure, .tale-figure.right { float: none; width: 70%; margin: 12px auto; }
-  .tale-figure-full { margin: 20px -20px; }
-}
-
 .source-tag {
   display: inline-block;
   font-family: var(--font-mono);
@@ -397,13 +316,6 @@ h2.section-title {
   color: var(--rust);
   letter-spacing: 0.02em;
   margin: 0 0 22px;
-}
-
-h3.sub-title {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  color: var(--brass);
-  margin: 0 0 10px;
 }
 
 .prose p { margin: 0 0 1.1em; color: var(--bone-dim); }
@@ -494,15 +406,6 @@ p.code-line {
   .card-grid > .card.card-portrait-top:nth-child(n) .card-portrait { border-color: var(--rust-dim); }
   .card-grid > .card.card-portrait-top:nth-child(even) .card-portrait { border-color: var(--magicite); }
 }
-
-.card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-.card-head-text { min-width: 0; flex: 1; }
 
 .card-portrait-wrap {
   text-align: center;
@@ -999,16 +902,6 @@ footer.site-footer {
   box-shadow: 0 12px 34px rgba(0,0,0,0.5);
 }
 
-.map-feature {
-  margin: 0 0 10px;
-}
-.map-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid rgba(207,154,76,0.25);
-  box-shadow: 0 12px 34px rgba(0,0,0,0.5);
-}
 .map-caption {
   font-family: var(--font-body);
   font-style: italic;
@@ -1133,29 +1026,6 @@ footer.site-footer {
 /* ---------------------------------------------------------
    Previously On (recap)
    --------------------------------------------------------- */
-
-.recap-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 26px;
-}
-.recap-controls label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brass);
-}
-.recap-controls select {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  background: var(--char-2);
-  border: 1px solid rgba(207,154,76,0.3);
-  color: var(--bone);
-  padding: 9px 12px;
-  max-width: 100%;
-}
 
 .recap-card {
   background: var(--leather);
@@ -1378,7 +1248,7 @@ footer.site-footer {
 .home-banner .hb-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(207,154,76,.14)}
 .home-banner .wrap{position:relative;width:100%;padding-top:70px;padding-bottom:64px}
 .home-banner .hb-search{position:absolute;top:30px;right:28px;z-index:5}
-.hb-eyebrow{font-family:var(--font-mono);letter-spacing:.32em;text-transform:uppercase;color:var(--magicite);font-size:.78rem}
+
 .hb-brand{font-family:var(--font-display);color:var(--bone);font-size:clamp(1.4rem,3.4vw,2.2rem);letter-spacing:.04em;margin-top:14px}
 .hb-brand span{color:var(--rust)}
 .hb-title{font-family:var(--font-display);font-weight:400;color:var(--bone);font-size:clamp(3.2rem,10vw,6.4rem);line-height:1;margin:4px 0 0;
@@ -1399,18 +1269,10 @@ footer.site-footer {
   .home-banner .wrap{padding:44px 34px}
   .home-banner .hb-frame{inset:10px}
   .home-banner .hb-search{position:relative;top:auto;right:auto;margin-bottom:26px}
-  .hb-eyebrow{letter-spacing:.2em;font-size:.68rem}
+  
 }
 /* ---- latest + sections ---- */
-.home-latest{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid rgba(207,154,76,.2);background:var(--char-2);margin:44px 0 0;color:inherit}
-.home-latest img{width:100%;height:100%;object-fit:cover;min-height:220px}
-.home-latest .hl-body{padding:26px 28px}
-.home-latest .hl-k{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--magicite)}
-.home-latest h3{font-family:var(--font-display);font-weight:400;color:var(--bone);font-size:1.6rem;margin:10px 0 10px;line-height:1.15}
-.home-latest p{color:var(--bone-dim);margin:0 0 14px;font-size:1rem}
-.home-latest .hl-more{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
-a.home-latest:hover .hl-more{color:var(--brass)}
-@media (max-width:720px){.home-latest{grid-template-columns:1fr}}
+
 .home-grid .card{text-decoration:none;color:inherit;transition:border-color .15s}
 .home-grid .card:hover{border-color:rgba(207,154,76,.5)}
 .home-grid .card h4{margin-top:6px}
