@@ -8,6 +8,55 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@property --sx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+@property --sy { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.wm { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; margin: 0 0 10px; width: min(1200px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+.wm-map { position: relative; border: 1px solid rgba(207,154,76,0.25); box-shadow: 0 12px 34px rgba(0,0,0,0.5); line-height: 0; overflow: hidden; }
+.wm-map img { display: block; width: 100%; height: auto; }
+.wm-dim { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--sx) var(--sy), rgba(12,9,6,0) 0, rgba(12,9,6,0) 15%, rgba(12,9,6,0.55) 36%);
+  transition: opacity .45s ease, --sx .6s cubic-bezier(.2,.7,.2,1), --sy .6s cubic-bezier(.2,.7,.2,1); }
+.wm.has-sel .wm-dim { opacity: 1; }
+.wm-spot { position: absolute; padding: 0; margin: 0; background: transparent; border: 1px solid transparent; border-radius: 2px; cursor: pointer;
+  transition: box-shadow .25s ease, border-color .25s ease, background-color .25s ease; }
+.wm-spot::before { content: ''; position: absolute; inset: -8px -6px; }
+.wm-spot:hover, .wm-spot:focus-visible { outline: none; border-color: rgba(207,154,76,0.9); background: rgba(207,154,76,0.10); box-shadow: 0 0 0 3px rgba(207,154,76,0.22), 0 0 22px rgba(207,154,76,0.55); }
+.wm-spot.is-sel { border-color: var(--rust); background: rgba(193,85,42,0.12); box-shadow: 0 0 0 3px rgba(193,85,42,0.35), 0 0 26px rgba(193,85,42,0.7); }
+.wm.hinting .wm-spot { animation: wm-hint 1.6s ease-in-out 2; }
+.wm.hinting .wm-spot:nth-child(odd) { animation-delay: .15s; }
+@keyframes wm-hint { 0%,100% { box-shadow: none; border-color: transparent; } 45% { border-color: rgba(207,154,76,0.75); box-shadow: 0 0 18px rgba(207,154,76,0.5); } }
+.wm-panel { position: sticky; top: 24px; background: var(--char-2); border: 1px solid rgba(207,154,76,0.22); border-top: 3px solid var(--rust); padding: 22px 24px 20px; line-height: 1.6; }
+.wm-k { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); margin: 0 0 6px; }
+.wm-title { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; line-height: 1.15; color: var(--bone); margin: 0 0 12px; }
+.wm-body { color: var(--bone-dim); font-size: 1rem; margin: 0 0 14px; }
+.wm-body p { margin: 0; }
+.wm-also { margin: 0 0 14px; }
+.wm-also .wm-k { margin-bottom: 8px; }
+.wm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wm-chip { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; color: var(--bone); background: rgba(207,154,76,0.07); border: 1px solid rgba(207,154,76,0.28); padding: 5px 9px; cursor: pointer; line-height: 1.2; }
+.wm-chip:hover, .wm-chip:focus-visible { color: var(--bone); border-color: var(--brass); background: rgba(207,154,76,0.16); }
+a.wm-chip { text-decoration: none; }
+.wm-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(207,154,76,0.15); padding-top: 12px; margin-top: 4px; }
+.wm-read { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.wm-nav { display: flex; gap: 6px; }
+.wm-nav button { font-family: var(--font-mono); font-size: .8rem; color: var(--bone-dim); background: transparent; border: 1px solid rgba(207,154,76,0.28); width: 32px; height: 30px; cursor: pointer; }
+.wm-nav button:hover { color: var(--bone); border-color: var(--brass); }
+.wm-back { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-dim); background: none; border: 0; padding: 0; margin: 0 0 12px; cursor: pointer; }
+.wm-back:hover { color: var(--brass); }
+.wm-hint { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); margin: 14px 0 0; }
+.wm-panel-in { animation: wm-in .35s ease; }
+@keyframes wm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .wm { grid-template-columns: 1fr; gap: 16px; width: auto; left: auto; transform: none; }
+  .wm-panel { position: static; scroll-margin-top: 16px; }
+  .wm-spot::before { inset: -12px -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-dim, .wm-spot { transition: none; }
+  .wm.hinting .wm-spot, .wm-panel-in { animation: none; }
+}
+</style>
 </head>
 <body id="page-top">
 
@@ -59,8 +108,26 @@
   <section class="block" id="section-map">
     <h2 class="section-title">The Map</h2>
     <p class="map-caption">Compiled from visual accounts, secondhand rumour, and enthusiastic eavesdropping. The cartographer accepts no liability for inaccuracies, omissions, or anyone who gets lost using this and blames them for it.</p>
-    <div class="map-feature">
-      <img class="map-image" src="images/abrams-rest-map.jpg" alt="A hand-drawn map of Abrams Rest, showing the Cobbles, the Damn, the Colosseum, Liftdown, the Station, the Rows, the Works, the Hexes, and the Slums.">
+    <div class="wm" id="world-map">
+      <div class="wm-map">
+        <img src="images/abrams-rest-map.jpg" alt="A hand-drawn map of Abrams Rest, showing the Cobbles, the Damn, the Colosseum, Liftdown, the Station, the Rows, the Works, the Hexes, and the Slums. Each district name can be selected to read about it.">
+        <div class="wm-dim"></div>
+        <button type="button" class="wm-spot" data-d="damn" style="left:11.44%;top:25.00%;width:10.22%;height:2.49%" aria-label="The Damn"></button>
+        <button type="button" class="wm-spot" data-d="library" style="left:33.11%;top:22.15%;width:10.00%;height:2.31%" aria-label="The Library"></button>
+        <button type="button" class="wm-spot" data-d="cobbles" style="left:49.00%;top:19.57%;width:13.56%;height:2.40%" aria-label="The Cobbles"></button>
+        <button type="button" class="wm-spot" data-d="galleries" style="left:52.22%;top:26.51%;width:11.22%;height:2.31%" aria-label="The Galleries"></button>
+        <button type="button" class="wm-spot" data-d="riad" style="left:69.78%;top:20.46%;width:9.11%;height:2.40%" aria-label="The Riad"></button>
+        <button type="button" class="wm-spot" data-d="magic-carpet" style="left:66.00%;top:32.56%;width:7.56%;height:3.38%" aria-label="The Magic Carpet"></button>
+        <button type="button" class="wm-spot" data-d="station" style="left:74.44%;top:48.58%;width:11.44%;height:2.49%" aria-label="The Station"></button>
+        <button type="button" class="wm-spot" data-d="liftdown" style="left:47.22%;top:57.38%;width:7.78%;height:2.22%" aria-label="Liftdown"></button>
+        <button type="button" class="wm-spot" data-d="drop" style="left:46.89%;top:62.99%;width:10.33%;height:2.40%" aria-label="The Drop"></button>
+        <button type="button" class="wm-spot" data-d="colosseum" style="left:13.89%;top:57.92%;width:13.56%;height:2.49%" aria-label="The Colosseum"></button>
+        <button type="button" class="wm-spot" data-d="rows" style="left:19.11%;top:66.90%;width:9.56%;height:2.49%" aria-label="The Rows"></button>
+        <button type="button" class="wm-spot" data-d="works" style="left:37.56%;top:72.95%;width:10.44%;height:2.40%" aria-label="The Works"></button>
+        <button type="button" class="wm-spot" data-d="hexes" style="left:68.00%;top:65.39%;width:8.89%;height:2.49%" aria-label="The Hexes"></button>
+        <button type="button" class="wm-spot" data-d="slums" style="left:68.00%;top:84.16%;width:9.44%;height:2.49%" aria-label="The Slums"></button>
+      </div>
+      <aside class="wm-panel" aria-live="polite"></aside>
     </div>
   </section>
 
@@ -186,6 +253,57 @@
 
 <a href="#page-top" class="back-to-top" aria-label="Back to top">&#8593; TOP</a>
 
+<script>
+(function () {
+  var D = [{"id": "damn", "n": "The Damn", "a": "Upper city", "x": 16.7, "y": 25.8, "also": []}, {"id": "library", "n": "The Library", "a": "The Cobbles", "x": 38.3, "y": 27.1, "also": []}, {"id": "cobbles", "n": "The Cobbles", "a": "Upper city", "x": 56.1, "y": 17.3, "also": [["library", "The Library"], ["galleries", "The Galleries"], ["riad", "The Riad"], ["magic-carpet", "The Magic Carpet"]]}, {"id": "galleries", "n": "The Galleries", "a": "The Cobbles", "x": 55.6, "y": 31.6, "also": [["larriots", "Larriot's Little Luxuries"]]}, {"id": "riad", "n": "The Riad", "a": "The Cobbles", "x": 72.8, "y": 23.6, "also": []}, {"id": "magic-carpet", "n": "The Magic Carpet", "a": "The Cobbles", "x": 67.8, "y": 37.4, "also": []}, {"id": "station", "n": "The Station", "a": "East side", "x": 79.4, "y": 53.4, "also": []}, {"id": "liftdown", "n": "Liftdown", "a": "Centre", "x": 51.1, "y": 52.5, "also": []}, {"id": "drop", "n": "The Drop", "a": "Beneath the city", "x": 51.7, "y": 62.3, "also": [["abram-causeway", "Abram's Statue and the Causeway"], ["vault-marhesh-dar", "The Vault of Marhesh Dar"]]}, {"id": "colosseum", "n": "The Colosseum", "a": "West side", "x": 21.1, "y": 52.9, "also": []}, {"id": "rows", "n": "The Rows", "a": "Lower city", "x": 23.3, "y": 68.5, "also": [["church-of-abram", "The Church of Abram"]]}, {"id": "works", "n": "The Works", "a": "Lower city", "x": 43.9, "y": 78.3, "also": [["dancing-cat", "The Dancing Cat"]]}, {"id": "hexes", "n": "The Hexes", "a": "Lower city", "x": 74.4, "y": 69.4, "also": []}, {"id": "slums", "n": "The Slums", "a": "Lower city", "x": 72.8, "y": 85.4, "also": []}];
+  var root = document.getElementById('world-map'); if (!root) return;
+  var panel = root.querySelector('.wm-panel'), map = root.querySelector('.wm-map');
+  var spots = root.querySelectorAll('.wm-spot'), cur = -1;
+  function txt(id) { var p = document.querySelector('#loc-' + id + ' p'); return p ? p.innerHTML : ''; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function anim() { panel.classList.remove('wm-panel-in'); void panel.offsetWidth; panel.classList.add('wm-panel-in'); }
+  function overview() {
+    cur = -1; root.classList.remove('has-sel');
+    spots.forEach(function (s) { s.classList.remove('is-sel'); });
+    var chips = D.map(function (d, i) { return '<button type="button" class="wm-chip" data-i="' + i + '">' + esc(d.n.replace(/^The /, '')) + '</button>'; }).join('');
+    panel.innerHTML = '<p class="wm-k">The Blighted West</p><h3 class="wm-title">Abrams Rest</h3><div class="wm-body"><p>' + txt('abrams-rest') + '</p></div>' +
+      '<div class="wm-also"><p class="wm-k">Districts</p><div class="wm-chips">' + chips + '</div></div>' +
+      '<p class="wm-hint">Choose a name on the map or below</p>';
+    anim();
+  }
+  function show(i, scroll) {
+    cur = (i + D.length) % D.length; var d = D[cur];
+    map.style.setProperty('--sx', d.x + '%'); map.style.setProperty('--sy', d.y + '%');
+    root.classList.add('has-sel');
+    spots.forEach(function (s) { s.classList.toggle('is-sel', s.getAttribute('data-d') === d.id); });
+    var also = d.also.length ? '<div class="wm-also"><p class="wm-k">Also here</p><div class="wm-chips">' + d.also.map(function (a) { return '<a class="wm-chip" href="#loc-' + a[0] + '">' + esc(a[1]) + '</a>'; }).join('') + '</div></div>' : '';
+    panel.innerHTML = '<button type="button" class="wm-back">&larr; All of Abrams Rest</button><p class="wm-k">' + esc(d.a) + '</p><h3 class="wm-title">' + esc(d.n) + '</h3>' +
+      '<div class="wm-body"><p>' + txt(d.id) + '</p></div>' + also +
+      '<div class="wm-foot"><a class="wm-read" href="#loc-' + d.id + '">Full entry &darr;</a><div class="wm-nav"><button type="button" data-step="-1" aria-label="Previous district">&larr;</button><button type="button" data-step="1" aria-label="Next district">&rarr;</button></div></div>';
+    anim();
+    if (scroll && window.matchMedia('(max-width: 900px)').matches) {
+      var r = panel.getBoundingClientRect();
+      if (r.top > window.innerHeight - 120) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  spots.forEach(function (s) { s.addEventListener('click', function () {
+    var id = s.getAttribute('data-d');
+    for (var i = 0; i < D.length; i++) if (D[i].id === id) { if (i === cur) overview(); else show(i, true); return; }
+  }); });
+  panel.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.classList.contains('wm-back')) overview();
+    else if (t.hasAttribute('data-step')) show(cur + parseInt(t.getAttribute('data-step'), 10));
+    else if (t.hasAttribute('data-i')) show(parseInt(t.getAttribute('data-i'), 10), true);
+  });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur > -1) overview(); });
+  overview();
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { root.classList.add('hinting'); setTimeout(function () { root.classList.remove('hinting'); }, 3600); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(map);
+  }
+})();
+</script>
 <script src="search-data.js"></script>
 <script src="search.js"></script>
 
