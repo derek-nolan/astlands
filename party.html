@@ -50,6 +50,8 @@
 .pf-stage { display: none; }
 .pf-on .pf-stage { display: block; }
 .pf-on .pf-stage > .card { display: none; }
+.pf-hint { display: none; }
+.pf-on .pf-stage.is-empty .pf-hint { display: block; margin: -8px 0 40px; text-align: center; font-style: italic; color: var(--bone-dim); letter-spacing: .02em; }
 .pf-on .pf-stage > .card.is-on { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 40px; align-items: start; padding: 34px 38px 30px; animation: pf-in .4s ease; }
 @keyframes pf-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pf-on .pf-stage > .card.is-on > * { grid-column: 2; }
@@ -300,13 +302,14 @@
   ];
   var all = [];
   var cast = document.createElement('div'); cast.className = 'pf-cast'; cast.setAttribute('role', 'group'); cast.setAttribute('aria-label', 'The cast');
-  var stage = document.createElement('div'); stage.className = 'pf-stage';
+  var stage = document.createElement('div'); stage.className = 'pf-stage is-empty';
+  var hint = document.createElement('p'); hint.className = 'pf-hint'; hint.textContent = 'Choose a portrait to open their page.'; stage.appendChild(hint);
   function tile(c, small) {
     var img = c.querySelector('.card-portrait'), name = c.querySelector('h4').textContent, meta = c.querySelector('.meta').textContent.replace(/\s*·\s*/g, ' · ').trim();
     var dead = !!c.querySelector('.status-dead'), away = !!c.querySelector('.status-unknown');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'pf-tile' + (dead ? ' is-gone' : ''); b.setAttribute('aria-controls', c.id);
     b.innerHTML = '<span class="pf-ph">' + (img ? '<img src="' + img.getAttribute('src') + '" alt="">' : '') + (dead && !small ? '<span class="pf-badge">In memory</span>' : '') + (away ? '<span class="pf-badge">Away</span>' : '') + '<span class="pf-nm">' + name + '</span></span><span class="pf-cls">' + (small ? meta.split(' · ')[0] : meta) + '</span>';
-    b.addEventListener('click', function () { show(c, true); });
+    b.addEventListener('click', function () { show(c.classList.contains('is-on') ? null : c, true); });
     c._tile = b; all.push(c); stage.appendChild(c);
     return b;
   }
@@ -331,7 +334,9 @@
   });
   document.body.classList.add('pf-on');
   function show(c, user) {
-    all.forEach(function (x) { var on = x === c; x.classList.toggle('is-on', on); x._tile.classList.toggle('is-on', on); x._tile.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    all.forEach(function (x) { var on = !!c && x === c; x.classList.toggle('is-on', on); x._tile.classList.toggle('is-on', on); x._tile.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    stage.classList.toggle('is-empty', !c);
+    if (user && !c) { history.replaceState(null, '', location.pathname + location.search); return; }
     if (user) { history.replaceState(null, '', '#' + c.id); var r = stage.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   }
   function route() {
@@ -339,7 +344,7 @@
     if (c && all.indexOf(c) > -1) { show(c); cast.scrollIntoView({ block: 'start' }); return true; } return false;
   }
   addEventListener('hashchange', route);
-  if (!route()) show(all[0]);
+  if (!route()) show(null);
 })();
 </script>
 <script src="search-data.js"></script>
