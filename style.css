@@ -480,6 +480,20 @@ p.code-line {
   background: var(--rust-dim);
 }
 .card.magic::before { background: var(--magicite-dim); }
+/* Card grids: accent colours alternate as a checkerboard (two columns),
+   so they alternate down each column; one column on phones alternates in turn. */
+.card-grid > .card::before { background: var(--rust-dim); }
+.card-grid > .card:nth-child(4n+2)::before,
+.card-grid > .card:nth-child(4n+3)::before { background: var(--magicite-dim); }
+.card-grid > .card.card-portrait-top .card-portrait { border-color: var(--rust-dim); }
+.card-grid > .card.card-portrait-top:nth-child(4n+2) .card-portrait,
+.card-grid > .card.card-portrait-top:nth-child(4n+3) .card-portrait { border-color: var(--magicite); }
+@media (max-width: 620px) {
+  .card-grid > .card:nth-child(n)::before { background: var(--rust-dim); }
+  .card-grid > .card:nth-child(even)::before { background: var(--magicite-dim); }
+  .card-grid > .card.card-portrait-top:nth-child(n) .card-portrait { border-color: var(--rust-dim); }
+  .card-grid > .card.card-portrait-top:nth-child(even) .card-portrait { border-color: var(--magicite); }
+}
 
 .card-head {
   display: flex;
