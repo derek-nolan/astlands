@@ -14,7 +14,7 @@
 .ep-act-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(207,154,76,0.15); }
 .ep-act-k { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--rust); }
 .ep-act-name { font-family: var(--font-display); font-size: 1.3rem; color: var(--bone); }
-.ep-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.ep-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 18px; }
 .ep-tile { display: block; color: inherit; text-decoration: none; }
 .ep-still { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border: 1px solid rgba(207,154,76,0.18); }
 .ep-still img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -30,14 +30,19 @@
 .ep-head-txt { min-width: 0; }
 .ep-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ep-head h3 { margin: 6px 0 0; }
-.ep-next { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 30px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(207,154,76,0.18); color: inherit; text-decoration: none; }
-.ep-next:hover { color: inherit; }
-.ep-next-k { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); }
-.ep-next-title { font-family: var(--font-body); font-size: 1.05rem; color: var(--bone); transition: color .2s; }
-.ep-next:hover .ep-next-title { color: var(--rust); }
-.ep-next-arrow { color: var(--rust); }
-.ep-end { margin: 30px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(207,154,76,0.18); font-family: var(--font-mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bone-dim); }
-.ep-end a { margin-left: 10px; }
+.ep-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 34px 0 0; padding-top: 18px; border-top: 1px solid rgba(207,154,76,0.18); }
+.ep-pager a, .ep-pg-none { display: block; padding: 12px 14px; border: 1px solid rgba(207,154,76,0.2); color: inherit; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.ep-pager a:hover { border-color: var(--brass); background: rgba(207,154,76,0.06); color: inherit; }
+.ep-pg-next { text-align: right; }
+.ep-pg-none { border-style: dashed; opacity: .6; }
+.ep-pg-prev.ep-pg-none { border: 0; }
+.ep-pg-k { display: block; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; }
+.ep-pg-t { display: block; font-family: var(--font-body); font-size: 1.02rem; line-height: 1.3; color: var(--bone); }
+.ep-pager a:hover .ep-pg-t { color: var(--brass); }
+.ep-paged article.session-entry { display: none; border-bottom: 0; }
+.ep-paged article.session-entry.is-current { display: block; }
+.ep-tile.is-current .ep-still { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust); }
+.ep-tile.is-current .ep-title { color: var(--bone); }
 .ep-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(18,15,11,0.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid rgba(207,154,76,0.22); transform: translateY(-110%); transition: transform .3s ease; }
 .ep-bar.show { transform: none; }
 .ep-bar-in { max-width: 1200px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; gap: 14px; }
@@ -60,11 +65,12 @@
   .ep-head { gap: 12px; align-items: center; }
   .session-entry:has(.field-stamp) .ep-head { padding-right: 0; }
   .ep-bar-in { padding: 8px 14px; gap: 10px; }
+  .ep-pager { gap: 10px; }
+  .ep-pg-t { font-size: .95rem; }
   .ep-bar-guide { padding: 6px 8px; }
 }
-@media (max-width: 480px) { .ep-bar-guide span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ep-bar, .ep-still img { transition: none; } }
-@media print { .ep-bar, .ep-guide, .ep-next, .ep-end { display: none; } .ep-big { -webkit-text-stroke: 1px #999; } }
+@media print { .ep-bar, .ep-guide, .ep-pager { display: none; } .ep-big { -webkit-text-stroke: 1px #999; } }
 </style>
 </head>
 <body id="page-top">
@@ -104,7 +110,7 @@
     <p class="lede">Sixteen sessions, one train wreck of a beginning, and a deputy's badge stamped with the Baron's dog.</p>
   </section>
 
-  <section class="ep-guide" id="episodes" aria-label="Episode guide">
+  <section class="ep-guide" id="episodes" aria-label="Session guide">
     <div class="ep-act">
       <div class="ep-act-head"><span class="ep-act-k">Act I</span><span class="ep-act-name">The Desert Rose</span></div>
       <div class="ep-row">
@@ -168,7 +174,7 @@
         <p>The Desert Rose waited behind them, silent on its rails. Ahead lay the open Blight, the <a href="world.html#loc-rabbit-rock">Rabbit Rock Mountains</a> and whatever had allowed the goblins to return without being seen.</p>
         <p>They left the dead train and followed.</p>
       </div>
-      <a class="ep-next" href="#session-02"><span class="ep-next-k">Next &middot; Session 02</span><span class="ep-next-title">What Killed the Goblin Camp</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><span class="ep-pg-prev ep-pg-none"></span><a class="ep-pg-next" href="#session-02"><span class="ep-pg-k">Session 02 &rarr;</span><span class="ep-pg-t">What Killed the Goblin Camp</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-02">
@@ -208,7 +214,7 @@
         <p>They had also found whatever it was the goblins had woken.</p>
         <p>Luxem did not wake to see it.</p>
       </div>
-      <a class="ep-next" href="#session-03"><span class="ep-next-k">Next &middot; Session 03</span><span class="ep-next-title">Prying Out the Core</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-01"><span class="ep-pg-k">&larr; Session 01</span><span class="ep-pg-t">Six Goblins and a Dead Train</span></a><a class="ep-pg-next" href="#session-03"><span class="ep-pg-k">Session 03 &rarr;</span><span class="ep-pg-t">Prying Out the Core</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-03">
@@ -240,7 +246,7 @@
         <p>The magicite was recovered.</p>
         <p>The elf was not.</p>
       </div>
-      <a class="ep-next" href="#session-04"><span class="ep-next-k">Next &middot; Session 04</span><span class="ep-next-title">The Elf Gate and the Setantii</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-02"><span class="ep-pg-k">&larr; Session 02</span><span class="ep-pg-t">What Killed the Goblin Camp</span></a><a class="ep-pg-next" href="#session-04"><span class="ep-pg-k">Session 04 &rarr;</span><span class="ep-pg-t">The Elf Gate and the Setantii</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-04">
@@ -270,7 +276,7 @@
         <p>The party continued toward the train.</p>
         <p>Behind them, the gate led nowhere.</p>
       </div>
-      <a class="ep-next" href="#session-05"><span class="ep-next-k">Next &middot; Session 05</span><span class="ep-next-title">Arrival, and the Bats Over the Colosseum</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-03"><span class="ep-pg-k">&larr; Session 03</span><span class="ep-pg-t">Prying Out the Core</span></a><a class="ep-pg-next" href="#session-05"><span class="ep-pg-k">Session 05 &rarr;</span><span class="ep-pg-t">Arrival, and the Bats Over the Colosseum</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-05">
@@ -340,7 +346,7 @@
         <p>The party escaped the arena.</p>
         <p>Abrams Rest did not.</p>
       </div>
-      <a class="ep-next" href="#session-06"><span class="ep-next-k">Next &middot; Session 06</span><span class="ep-next-title">The Masked Healer and the Warning from Nar-Voth</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-04"><span class="ep-pg-k">&larr; Session 04</span><span class="ep-pg-t">The Elf Gate and the Setantii</span></a><a class="ep-pg-next" href="#session-06"><span class="ep-pg-k">Session 06 &rarr;</span><span class="ep-pg-t">The Masked Healer and the Warning from Nar-Voth</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-06">
@@ -390,7 +396,7 @@
         <p>Bodies covered the streets. The Hexes had been smashed open. Shopkeepers fought looters among ruined stalls. Survivors cried over the dead.</p>
         <p>There were no dead guards among them.</p>
       </div>
-      <a class="ep-next" href="#session-07"><span class="ep-next-k">Next &middot; Session 07</span><span class="ep-next-title">Into the Cobbles</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-05"><span class="ep-pg-k">&larr; Session 05</span><span class="ep-pg-t">Arrival, and the Bats Over the Colosseum</span></a><a class="ep-pg-next" href="#session-07"><span class="ep-pg-k">Session 07 &rarr;</span><span class="ep-pg-t">Into the Cobbles</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-07">
@@ -436,7 +442,7 @@
         <p>The bathhouse remained sealed.</p>
         <p>Somewhere deeper inside, the bat was still alive.</p>
       </div>
-      <a class="ep-next" href="#session-08"><span class="ep-next-k">Next &middot; Session 08</span><span class="ep-next-title">The Riad and the Old Safehouse</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-06"><span class="ep-pg-k">&larr; Session 06</span><span class="ep-pg-t">The Masked Healer and the Warning from Nar-Voth</span></a><a class="ep-pg-next" href="#session-08"><span class="ep-pg-k">Session 08 &rarr;</span><span class="ep-pg-t">The Riad and the Old Safehouse</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-08">
@@ -487,7 +493,7 @@
         <p>The library remained closed.</p>
         <p>One window, however, would not remain so for long.</p>
       </div>
-      <a class="ep-next" href="#session-09"><span class="ep-next-k">Next &middot; Session 09</span><span class="ep-next-title">Auctions, Funerals and the Dead Upstairs</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-07"><span class="ep-pg-k">&larr; Session 07</span><span class="ep-pg-t">Into the Cobbles</span></a><a class="ep-pg-next" href="#session-09"><span class="ep-pg-k">Session 09 &rarr;</span><span class="ep-pg-t">Auctions, Funerals and the Dead Upstairs</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-09">
@@ -555,7 +561,7 @@
         <p>A route inside.</p>
         <p>And news that could not be made lighter by sharing it.</p>
       </div>
-      <a class="ep-next" href="#session-10"><span class="ep-next-k">Next &middot; Session 10</span><span class="ep-next-title">Hylanku&#x27;s Story and the Stairway Below</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-08"><span class="ep-pg-k">&larr; Session 08</span><span class="ep-pg-t">The Riad and the Old Safehouse</span></a><a class="ep-pg-next" href="#session-10"><span class="ep-pg-k">Session 10 &rarr;</span><span class="ep-pg-t">Hylanku&#x27;s Story and the Stairway Below</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-10">
@@ -661,7 +667,7 @@
         <p>The party gathered at the top of the stairs.</p>
         <p>Then they looked down.</p>
       </div>
-      <a class="ep-next" href="#session-11"><span class="ep-next-k">Next &middot; Session 11</span><span class="ep-next-title">A More Thorough Examination</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-09"><span class="ep-pg-k">&larr; Session 09</span><span class="ep-pg-t">Auctions, Funerals and the Dead Upstairs</span></a><a class="ep-pg-next" href="#session-11"><span class="ep-pg-k">Session 11 &rarr;</span><span class="ep-pg-t">A More Thorough Examination</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-11">
@@ -697,7 +703,7 @@
         <p>Three of the eight tanks split open. Hands dragged themselves free across the floor, moving on their own, ahead of the heads that followed them out.</p>
         <p>The examination had begun.</p>
       </div>
-      <a class="ep-next" href="#session-12"><span class="ep-next-k">Next &middot; Session 12</span><span class="ep-next-title">Hello, Chango</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-10"><span class="ep-pg-k">&larr; Session 10</span><span class="ep-pg-t">Hylanku&#x27;s Story and the Stairway Below</span></a><a class="ep-pg-next" href="#session-12"><span class="ep-pg-k">Session 12 &rarr;</span><span class="ep-pg-t">Hello, Chango</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-12">
@@ -776,7 +782,7 @@
 
         <figure class="session-figure"><img class="session-image" src="sessions/session-12b.jpg" alt="A man in a top hat and long coat, clapping, standing before the party in the tank chamber."></figure>
       </div>
-      <a class="ep-next" href="#session-13"><span class="ep-next-k">Next &middot; Session 13</span><span class="ep-next-title">Papa</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-11"><span class="ep-pg-k">&larr; Session 11</span><span class="ep-pg-t">A More Thorough Examination</span></a><a class="ep-pg-next" href="#session-13"><span class="ep-pg-k">Session 13 &rarr;</span><span class="ep-pg-t">Papa</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-13">
@@ -915,7 +921,7 @@
         <p>Quercucoonie had left his home because the forest had stopped regenerating with the seasons. The book didn't explain how to fix that.</p>
         <p>It finally explained why.</p>
       </div>
-      <a class="ep-next" href="#session-14"><span class="ep-next-k">Next &middot; Session 14</span><span class="ep-next-title">Count Me Out</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-12"><span class="ep-pg-k">&larr; Session 12</span><span class="ep-pg-t">Hello, Chango</span></a><a class="ep-pg-next" href="#session-14"><span class="ep-pg-k">Session 14 &rarr;</span><span class="ep-pg-t">Count Me Out</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-14">
@@ -992,7 +998,7 @@
         <p>Only Luxem, and the friends who had come to say goodbye.</p>
         <figure class="session-figure"><img class="session-image" src="sessions/session-14a.jpg" alt="Lira, Hylanku, Coren and Quercucoonie stand bowed in the candlelit Church of Abram as Quercucoonie lays a pink desert rose on Luxem's linen-wrapped body on a stone shelf."></figure>
       </div>
-      <a class="ep-next" href="#session-15"><span class="ep-next-k">Next &middot; Session 15</span><span class="ep-next-title">What About the People?</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-13"><span class="ep-pg-k">&larr; Session 13</span><span class="ep-pg-t">Papa</span></a><a class="ep-pg-next" href="#session-15"><span class="ep-pg-k">Session 15 &rarr;</span><span class="ep-pg-t">What About the People?</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-15">
@@ -1058,7 +1064,7 @@
         <p>Back at the safehouse, Hylanku felt a warmth against his chest.</p>
         <p>It was coming from the medallion of the <a href="world.html#item-horns-of-bos">Horns of Bos</a>.</p>
       </div>
-      <a class="ep-next" href="#session-16"><span class="ep-next-k">Next &middot; Session 16</span><span class="ep-next-title">Light Touches the Righteous</span><span class="ep-next-arrow" aria-hidden="true">&rarr;</span></a>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-14"><span class="ep-pg-k">&larr; Session 14</span><span class="ep-pg-t">Count Me Out</span></a><a class="ep-pg-next" href="#session-16"><span class="ep-pg-k">Session 16 &rarr;</span><span class="ep-pg-t">Light Touches the Righteous</span></a></nav>
     </article>
 
     <article class="session-entry" id="session-16">
@@ -1236,7 +1242,7 @@
         <figure class="session-figure"><img class="session-image" src="sessions/session-16c.jpg" alt="Coren steps out of the Dancing Cat's lounge door as Logan, cigarette in mouth, stands with his sword drawn before Ressa at the bar, five guards watching from the tables and Pok behind the bar, a bar mat on the floor between them."></figure>
         <blockquote class="rider-quote">"You don't want to do that."</blockquote>
       </div>
-      <div class="ep-end">Session 17 hasn't been played yet. <a href="#episodes">Back to the episode guide &uarr;</a></div>
+      <nav class="ep-pager" aria-label="Session pages"><a class="ep-pg-prev" href="#session-15"><span class="ep-pg-k">&larr; Session 15</span><span class="ep-pg-t">What About the People?</span></a><span class="ep-pg-next ep-pg-none"><span class="ep-pg-k">Session 17</span><span class="ep-pg-t">Not played yet</span></span></nav>
     </article>
 
   </section>
@@ -1255,28 +1261,63 @@
   var guide = document.getElementById('episodes');
   var eps = [].slice.call(document.querySelectorAll('article.session-entry'));
   if (!guide || !eps.length) return;
+  var tiles = [].slice.call(guide.querySelectorAll('.ep-tile'));
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('ep-paged');
   var bar = document.createElement('div'); bar.className = 'ep-bar'; bar.setAttribute('aria-hidden', 'true');
-  bar.innerHTML = '<div class="ep-bar-in"><a class="ep-bar-guide" href="#episodes" tabindex="-1">&uarr; <span>Episodes</span></a><div class="ep-bar-now"></div><div class="ep-bar-nav"><button type="button" data-s="-1" tabindex="-1" aria-label="Previous session">&larr;</button><button type="button" data-s="1" tabindex="-1" aria-label="Next session">&rarr;</button></div></div><div class="ep-bar-prog"></div>';
+  bar.innerHTML = '<div class="ep-bar-in"><a class="ep-bar-guide" href="#episodes" tabindex="-1">&uarr; <span>Sessions</span></a><div class="ep-bar-now"></div><div class="ep-bar-nav"><button type="button" data-s="-1" tabindex="-1" aria-label="Previous session">&larr;</button><button type="button" data-s="1" tabindex="-1" aria-label="Next session">&rarr;</button></div></div><div class="ep-bar-prog"></div>';
   document.body.appendChild(bar);
   var now = bar.querySelector('.ep-bar-now'), prog = bar.querySelector('.ep-bar-prog'), btns = bar.querySelectorAll('.ep-bar-nav button'), cur = -1;
-  function label(i) { var e = eps[i], h = e.querySelector('h3'); return '<b>S' + e.id.slice(-2) + '</b>' + (h ? h.textContent.replace(/</g, '&lt;') : ''); }
-  function update() {
-    var show = guide.getBoundingClientRect().bottom < 0;
-    bar.classList.toggle('show', show);
-    var i = 0, y = 90;
-    for (var k = 0; k < eps.length; k++) if (eps[k].getBoundingClientRect().top <= y) i = k;
-    if (i !== cur) { cur = i; now.innerHTML = label(i); btns[0].disabled = i === 0; btns[1].disabled = i === eps.length - 1; }
-    var r = eps[i].getBoundingClientRect(), p = Math.min(1, Math.max(0, (y - r.top) / Math.max(1, r.height - innerHeight / 2)));
-    prog.style.width = (p * 100) + '%';
+  function idx(el) { var a = el && el.closest ? el.closest('article.session-entry') : null; return a ? eps.indexOf(a) : -1; }
+  function go(el, smooth) {
+    var t = el.getBoundingClientRect().top + scrollY - 64;
+    scrollTo({ top: Math.max(0, t), behavior: smooth && !reduce ? 'smooth' : 'instant' });
   }
+  function show(i) {
+    cur = i;
+    eps.forEach(function (e, k) { e.classList.toggle('is-current', k === i); });
+    tiles.forEach(function (t) { t.classList.toggle('is-current', t.getAttribute('href') === '#' + eps[i].id); });
+    var h = eps[i].querySelector('h3');
+    now.innerHTML = '<b>S' + eps[i].id.slice(-2) + '</b>' + (h ? h.textContent.replace(/</g, '&lt;') : '');
+    btns[0].disabled = i === 0; btns[1].disabled = i === eps.length - 1;
+    update();
+  }
+  function route(smooth) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id ? document.getElementById(id) : null;
+    var i = idx(el);
+    if (i > -1) { show(i); go(el, smooth); }
+    else { if (cur < 0) show(eps.length - 1); if (el) go(el, smooth); }
+  }
+  function open(id, smooth) {
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    route(smooth);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+    if (idx(el) < 0) return;
+    e.preventDefault(); open(id, eps.indexOf(el.closest('article')) === cur);
+  });
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
-    var t = eps[cur + parseInt(b.getAttribute('data-s'), 10)];
-    if (t) { t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + t.id); }
+    var t = eps[cur + parseInt(b.getAttribute('data-s'), 10)]; if (t) open(t.id, false);
   });
+  addEventListener('popstate', function () { route(false); });
+  function update() {
+    bar.classList.toggle('show', guide.getBoundingClientRect().bottom < 70);
+    if (cur < 0) return;
+    var r = eps[cur].getBoundingClientRect(), p = Math.min(1, Math.max(0, (64 - r.top) / Math.max(1, r.height - innerHeight / 2)));
+    prog.style.width = (p * 100) + '%';
+  }
   var tick = false;
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; update(); }); } }, { passive: true });
-  addEventListener('resize', update); update();
+  addEventListener('resize', update);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  route(false);
+  function settle() { if (location.hash && Math.abs(scrollY) > 0) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el && idx(el) > -1) go(el, false); } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+  addEventListener('load', settle);
 })();
 </script>
 <script src="search-data.js"></script>
