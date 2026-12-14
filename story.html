@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="The Desert Rose arriving at Abrams Rest">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c1552a">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -226,6 +226,22 @@
 
 <a href="#page-top" class="back-to-top" aria-label="Back to top">&#8593; TOP</a>
 
+<script>
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var PATHS = [['-2.5%', '-1.5%'], ['2.5%', '-1%'], ['0%', '-2.5%'], ['-2%', '1.5%'], ['2%', '1.5%'], ['1.5%', '-2%']];
+  var imgs = [].slice.call(document.querySelectorAll('img.session-image, img.story-image'));
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('kb-on', e.isIntersecting); }); }, { threshold: 0.15 });
+  imgs.forEach(function (img, i) {
+    var f = document.createElement('span'); f.className = 'kb-frame';
+    img.parentNode.insertBefore(f, img); f.appendChild(img);
+    var p = PATHS[i % PATHS.length], o = img.style.objectPosition || '50% 45%';
+    img.style.setProperty('--kb-x', p[0]); img.style.setProperty('--kb-y', p[1]); img.style.setProperty('--kb-o', o);
+    img.style.setProperty('--kb-d', (20 + (i % 3) * 3) + 's');
+    io.observe(f);
+  });
+})();
+</script>
 <script src="search-data.js"></script>
 <script src="search.js"></script>
 

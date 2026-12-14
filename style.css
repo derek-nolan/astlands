@@ -1293,3 +1293,11 @@ footer.site-footer {
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---- slow pans on session and story images ---- */
+.kb-frame { display: block; overflow: hidden; border: 1px solid rgba(207,154,76,0.25); box-shadow: 0 12px 34px rgba(0,0,0,0.5); }
+.kb-frame > img { border: 0 !important; box-shadow: none !important; transform-origin: var(--kb-o, 50% 45%); animation: kb-pan var(--kb-d, 26s) ease-in-out infinite alternate; animation-play-state: paused; will-change: transform; }
+.kb-frame.kb-on > img { animation-play-state: running; }
+@keyframes kb-pan { from { transform: scale(1.01) translate(0, 0); } to { transform: scale(1.09) translate(var(--kb-x, 0), var(--kb-y, 0)); } }
+@media (prefers-reduced-motion: reduce) { .kb-frame > img { animation: none; } }
+@media print { .kb-frame > img { animation: none; transform: none; } }
