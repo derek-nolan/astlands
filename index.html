@@ -9,6 +9,15 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* home cards: checkerboard accents, so colours alternate down each column */
+.home-grid .card::before{background:var(--rust-dim)}
+.home-grid .card:nth-child(4n+2)::before,.home-grid .card:nth-child(4n+3)::before{background:var(--magicite-dim)}
+@media (max-width:620px){
+  .home-grid .card:nth-child(n)::before{background:var(--rust-dim)}
+  .home-grid .card:nth-child(even)::before{background:var(--magicite-dim)}
+}
+</style>
 </head>
 <body id="page-top">
 
@@ -50,11 +59,11 @@
 
   <div class="card-grid home-grid">
     <a class="card" href="sessions.html"><div class="meta">Session by session</div><h4>Sessions</h4><p>Every session in full, with the art from the table.</p></a>
-    <a class="card magic" href="party.html"><div class="meta">Abrams Unrest</div><h4>The Party</h4><p>Coren, Hylanku, Lira, Phil and Quercucoonie, and those who've walked with them.</p></a>
+    <a class="card" href="party.html"><div class="meta">Abrams Unrest</div><h4>The Party</h4><p>Coren, Hylanku, Lira, Phil and Quercucoonie, and those who've walked with them.</p></a>
     <a class="card" href="npcs.html"><div class="meta">Friends &amp; foes</div><h4>NPCs</h4><p>Who's who in Abrams Rest, who's still alive, and how they connect.</p></a>
     <a class="card" href="world.html"><div class="meta">The Blighted West</div><h4>The World</h4><p>The map of Abrams Rest, its districts, factions, creatures and relics.</p></a>
-    <a class="card magic" href="lore.html"><div class="meta">Gods &amp; journals</div><h4>Lore &amp; Journals</h4><p>The Devastation, the gods who left, and the Professor's own notes.</p></a>
-    <a class="card magic" href="tales.html"><div class="meta">True to the world, never played</div><h4>Tales of the Astlands</h4><p>Stories from elsewhere in the Blighted West.</p></a>
+    <a class="card" href="lore.html"><div class="meta">Gods &amp; journals</div><h4>Lore &amp; Journals</h4><p>The Devastation, the gods who left, and the Professor's own notes.</p></a>
+    <a class="card" href="tales.html"><div class="meta">True to the world, never played</div><h4>Tales of the Astlands</h4><p>Stories from elsewhere in the Blighted West.</p></a>
     <a class="card" href="quests.html"><div class="meta">Loose ends</div><h4>Quests &amp; Threads</h4><p>Open questions, answered ones, and the loot ledger.</p></a>
     <a class="card" href="tools.html"><div class="meta">For the table</div><h4>Tools</h4><p>The Gazetteer, the rules, the VTT and a dice roller.</p></a>
   </div>
